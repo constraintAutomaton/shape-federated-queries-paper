@@ -34,7 +34,7 @@ The soundness proposition holds under the following assumptions, stated in the p
   \item[(A3) Closed shapes.] The shapes are closed, as in Definition~3 of the paper, so an entity conforming to $s_i$ satisfies an alternative $A_j \in \mathit{TC}_i$ and the object of each of its triples $(x, p, o) \in G_i$ satisfies $C_O$ for some $(p, C_O, r) \in A_j$.
   \item[(A4) Blank nodes.] The blank nodes of different endpoints are distinct, the federation being the union of their KGs with blank nodes standardized apart, a blank node is described by the shapes of the endpoint that stores it, it is selected by at most one shape of that endpoint, and a blank node that is the object of a triple is constrained by references to a single shape.
   \item[(A5) Sound decisions.] The constraint solver of the third stage removes a solution only when its conditions certainly have no solution in the ranges of its variables, and it keeps the solution when it times out or when a filter uses a function it cannot decide.
-  \item[(A6) ASK reach.] The ASK reach is only computed for the options of shapes whose targets select no blank node, and a region is removed from $N(c)$ only when every ASK query about it answers negatively. An ASK query that fails counts as positive, and the ASK reach is computed on the current data of the endpoints, so it is recomputed or dropped when their data changes.
+  \item[(A6) ASK reach.] The ASK reach is only computed for the options of shapes whose targets select no blank node, and a region is removed from $N(c)$ only when every ASK query about it answers negatively. An ASK query that fails counts as positive, and an endpoint answers an ASK query negatively only when it has no solution, without truncating the evaluation of its SERVICE clause, and the ASK reach is computed on the current data of the endpoints, so it is recomputed or dropped when their data changes.
   \item[(A7) Predicate variables.] A variable in predicate position occurs in no subject or object position.
 \end{description}
 
@@ -67,7 +67,7 @@ If $x$ is an IRI, $x \in t_i(G_i) \subseteq \mathit{sel}(t_i)$ and $x$ satisfies
 For each subject $x$ of a triple $\mu(\mathit{tp})$ and its endpoint $e = e_{\mathit{tp}}$, we fix one shape $s(x, e)$ and one alternative $A(x, e)$ given by \cref{lem:entities}, the same for every triple pattern whose triple has subject $x$ and endpoint $e$.
 
 \paragraph{The mapping to the LCGs.}
-Let $Q'$ be the rewriting of $Q$, in which each constant $c$ in subject or object position becomes a variable $x_c$, each object occurrence of a variable, $x_c$ included, becomes a fresh variable unless the variable also occurs as a subject and the occurrence is \emph{covered}, a subject occurrence of the variable being matched by every solution that matches it, or is the only \emph{uncovered} occurrence of the variable, and the filters are removed.
+Let $Q'$ be the rewriting of $Q$, in which each constant $c$ in subject or object position becomes a variable $x_c$, each object occurrence of a variable, $x_c$ included, becomes a fresh variable unless the variable also occurs as a subject and the occurrence is \emph{covered}, every OPTIONAL operand and UNION branch containing a subject occurrence of the variable also containing it, so that every solution matching it matches a subject occurrence, or is the only \emph{uncovered} occurrence of the variable, and the filters are removed.
 Let $\mu'$ be the solution mapping of $Q'$ that gives each variable the term $\mu$ gives to the variable or constant it replaces, so that $\mu'(\mathit{tp}') = \mu(\mathit{tp})$ for the rewriting $\mathit{tp}'$ of each triple pattern $\mathit{tp}$.
 We define a mapping $h$ from the variables of $Q'$ to the terms of the LCGs.
 Let $v$ be a variable of $Q'$ with $\mu'(v) = o$.
@@ -83,12 +83,12 @@ For each triple pattern $\mathit{tp}'$ of $Q'$ with $\mu'(\mathit{tp}') = (x, p,
 \end{lemma}
 
 \begin{proof}
-Let $c \in C_O$ be the option fixed in the definition of $h$ when $w$ occurs only as this object, and otherwise any option that $o$ satisfies.
+Let $c \in C_O$ be the option fixed in the definition of $h$ when $\mu'$ matches no triple pattern with $w$ as subject, and otherwise any option that $o$ satisfies.
 If $c = @s_k$, then $o$ conforms to $s_k$ over $G_k$, so $o \in t_k(G_k)$ by (A2).
 If $o$ is a blank node, $h(w) = n_k$ and $t_k$ selects a blank node, so $n_k \in \mathit{subj}(s_k) = \mathit{obj}(c)$.
-If $o$ is an IRI, it satisfies $C_{E,k}$, so $o \in \mathit{ent}(s_k)$, $s_k \in R(o)$, and $h(w) = r_{R(o)} \in \mathit{reg}(s_k) \subseteq \mathit{obj}(c)$, whether $w$ occurs in subject position or not.
-If $c$ is not a reference and $w$ occurs only as this object, $h(w)$ is $o$ or $\iota_{C_O}$, which are in $\mathit{obj}(c)$ by Definition~5 of the paper.
-Otherwise $w$ occurs in subject position, so $o$ is an IRI, the subject of a triple $(o, p', o')$ of an endpoint $e'$, and $h(w) = r_{R(o)}$.
+If $o$ is an IRI, it satisfies $C_{E,k}$, so $o \in \mathit{ent}(s_k)$, $s_k \in R(o)$, and $h(w) = r_{R(o)} \in \mathit{reg}(s_k) \subseteq \mathit{obj}(c)$, whether $\mu'$ matches $w$ as a subject or not.
+If $c$ is not a reference and $\mu'$ matches no triple pattern with $w$ as subject, $h(w)$ is $o$ or $\iota_{C_O}$, which are in $\mathit{obj}(c)$ by Definition~5 of the paper.
+Otherwise $c$ is not a reference and $\mu'$ matches a triple pattern with $w$ as subject, so $o$ is the subject of a triple $(o, p', o')$ of an endpoint $e'$, which is not a literal, nor a blank node, whose options are single references by (A4), so $o$ is an IRI and $h(w) = r_{R(o)}$.
 By \cref{lem:entities}, $o \in \mathit{ent}(s')$ for a shape $s'$ of $e'$, so $R(o) \neq \emptyset$, and $c$ admits $o \in \rho_{R(o)}$, so $r_{R(o)} \in N(c)$ without the ASK reach.
 With the ASK reach, $r_{R(o)}$ is kept by (A6).
 Indeed, if $s(x, e)$ selects blank nodes no ASK query is sent for it, and otherwise $x$ is an IRI of $\mathit{ent}(s(x, e))$, $o$ is an object of $p$ for $x$ in $e$, $o \in \rho_{R(o)}$, and $o$ is the subject of a triple in $e'$, an endpoint of the shape $s' \in R(o)$, so the ASK query for the pair $(e, e')$ answers positively.
@@ -150,6 +150,8 @@ Let $P = P_1 \mathbin{\mathrm{OPTIONAL}_R} P_2$, where $P_1$ and $P_2$ may thems
 For each assignment $\alpha$ of $P$, which is an assignment of $P_1$, the plan contains $\fleftjoin_{R}(\varphi_1, \fmu(\Phi_2))$, where $\varphi_1$ is a subplan of $P_1$ with the assignment $\alpha$ and $\Phi_2$ holds the subplans of $P_2$ of the solutions over the LCGs that extend $\alpha$.
 The third stage and condition~(ii) only constrain the mandatory triple patterns of $P$, and the condition $z_{x_c} = c$ of a triple pattern of $P_2$ only restricts the match of that triple pattern, so whether a solution over the LCGs is kept does not depend on how it matches $P_2$.
 The right operand is the union of the subplans of $P_2$ as a whole, so a UNION or an OPTIONAL inside $P_2$ is not distributed over the left join.
+Definition~7 of the paper lets a solution over the LCGs leave $P_2$ unbound even when the LCGs allow binding it, whereas evaluating $Q'$ with the left-join semantics of SPARQL, as Appendix~D of the paper describes, binds $P_2$ whenever the LCGs allow it.
+The solutions binding $P_2$ are the same under both semantics, and whenever a solution of Definition~7 has the assignment $\alpha$, so does a solution under the left-join semantics, binding $P_2$ or not, which is kept as well, so the argument below holds for both.
 
 For (a), let $\mu_1$ be returned by $\varphi_1$, a solution of $P_1$ by (a) for $P_1$.
 If some solution $\mu_2$ of $P_2$ over the federation is compatible with $\mu_1$ and $\mu_1 \cup \mu_2$ satisfies $R$, the construction of the lemmas applied to the triple patterns matched by $\mu_1 \cup \mu_2$, with the endpoints of $\alpha$ for those of $P_1$, yields a solution over the LCGs extending $\alpha$, so by (b) for $P_2$ a subplan of $\Phi_2$ returns $\mu_2$, and the left join extends $\mu_1$.

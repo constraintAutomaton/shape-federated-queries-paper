@@ -20,7 +20,7 @@ A shape $s$ has the regions $\mathit{reg}(s) = \{ r_R \mid s \in R \text{ and } 
 \end{definition}
 
 The emptiness of a region is decidable when each $\mathit{ent}(s)$ is a regular language,
-and with authorities and \ac{IRI} stems, as in our implementation, the shapes of an \ac{IRI} are determined by the longest stem that prefixes it, so there are at most as many non-empty regions as distinct stems, and not $2^{|\mathrm{dom}(SI)|}$.
+and with authorities and \ac{IRI} stems, constraints $C_E$ requiring a fixed prefix, as in our implementation, the shapes of an \ac{IRI} are determined by the longest stem that prefixes it, so there are at most as many non-empty regions as distinct stems, and not $2^{|\mathrm{dom}(SI)|}$.
 
 \begin{definition}[\aclp{LCG} of a shape index]\label{def:summary}
 Let $SI$ be a shape index.
@@ -69,7 +69,7 @@ and the third stage removes the joins whose solutions require values that the sh
 
 Since the \acp{LCG} contain regions and identifiers rather than the terms of the data, a query $Q$ is first rewritten into a query $Q'$ whose solutions over the \acp{LCG} over-approximate those of $Q$.
 Each constant $c$ in subject or object position is replaced by a variable $x_c$, the filters are removed, and an object occurrence of a variable, $x_c$ included, is replaced by a fresh variable,
-unless the variable also occurs as a subject and the occurrence is \emph{covered}, a subject occurrence being matched by every solution matching it, or is the only uncovered one,
+unless the variable also occurs as a subject and the occurrence is \emph{covered}, every OPTIONAL operand and UNION branch containing a subject occurrence of the variable also containing it, or is the only uncovered one,
 as equal objects can be represented by different identifiers, such as those of \texttt{xsd:string} and \texttt{LITERAL}, whereas a subject is its region in every object position.
 The rewriting only removes conditions, so it discards no source contributing to a solution of $Q$,
 and the removed conditions, $x_c = c$, the equalities between the fresh variables of a same variable, and the filters, are restored in the third stage.
@@ -83,7 +83,7 @@ A triple pattern of $Q'$ is \emph{mandatory} when it is outside the right operan
 A solution of $Q'$ over $\mathcal{L}$ is a pair $(\mu, \lambda)$ of a solution mapping $\mu$ and a function $\lambda$ assigning to each triple pattern $\mathit{tp}$ that $\mu$ matches an \ac{LCG} $\ell_{\mathit{tp}}$ and an endpoint $e_{\mathit{tp}} \in E(\ell_{\mathit{tp}})$, such that
 (i) $\mu$ is a solution of $Q'$ in which each triple pattern $\mathit{tp}$ that $\mu$ matches is matched in the \ac{KG} of its \ac{LCG}, so that $\mu(\mathit{tp}) \in S_{\ell_{\mathit{tp}}}$, and
 (ii) $\ell_{\mathit{tp}} = \ell_{\mathit{tp}'}$ for all mandatory triple patterns $\mathit{tp}$ and $\mathit{tp}'$ matched by $\mu$ with the same subject and $e_{\mathit{tp}} = e_{\mathit{tp}'}$.
-The triple patterns that $\mu$ matches are those of the UNION branches it follows and of the OPTIONAL operands it binds.
+The triple patterns that $\mu$ matches are those of the UNION branches it follows and of the OPTIONAL operands it binds, which it may leave unbound.
 We write $\sols(Q')$ for the set of these solutions.
 \end{definition}
 

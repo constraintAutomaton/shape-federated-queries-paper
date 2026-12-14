@@ -13,10 +13,10 @@ On LargeRDFBench, \ac{SCOPE} selects fewer sources than FedUP for S9, with 4 ins
 On FedShop, both engines select the same sources for every query, as the shapes of two shops differ only by the authority of their \acp{IRI}, which FedUP records too, and the four sources of a specialized shop repeat the description of the shop, whose \ac{IRI} has no group segment, so the longest common stem of their subjects is the authority, and they form a single region.
 
 \paragraph{Shapes by Path Answer More Queries Than FedUP, but Prune Less Than a Summary by Path.}
-On specialized FedShop with the path profile, \ac{SCOPE} answers 100 of the 120 queries correctly, against 36 for FedUP and 61 for Comunica, and takes 0.14 times the time of Comunica on the 60 queries both answer ($p < 10^{-9}$).
+On specialized FedShop with the path profile, \ac{SCOPE} answers 100 of the 120 queries correctly, against 36 for FedUP and 61 for Comunica, and takes 0.14 times the time of Comunica on the 60 queries both answer (95\% CI 0.06 to 0.34, $p = 0.22$).
 It selects fewer pairs than FedUP on 58 of 88 queries, with 1.8 times fewer pairs and 151 times fewer assignments in geometric mean.
-FedUP with a summary by path, as fine as these shapes, answers 110 queries and selects fewer pairs on 60 queries and never more, 0.88 times the pairs and 0.33 times the assignments of \ac{SCOPE}, which is thus 1.40 times slower on the 100 queries both answer ($p < 10^{-10}$).
-Every source of a shop repeats the description of the shop, whose stem is thus the authority, a prefix of the \acp{IRI} of every group, which the summary tells apart, so that on q02 \ac{SCOPE} has 64 assignments instead of 1, which overload the endpoints into errors.
+FedUP with a summary by path, as fine as these shapes, answers 110 queries and selects fewer pairs on 60 queries and never more, 0.88 times the pairs and 0.33 times the assignments of \ac{SCOPE}, which is thus 1.40 times slower on the 100 queries both answer (95\% CI 1.14 to 1.73, $p = 0.30$).
+Every source of a shop repeats the description of the shop, whose stem is thus the authority, a prefix of the \acp{IRI} of every group, which the summary tells apart, so that \ac{SCOPE} has 64 assignments instead of 1 on q02, overloading the endpoints.
 
 \input{generated/table_controlled}
 
@@ -28,7 +28,7 @@ and the third removes those whose age group contradicts the filter, down to a si
 A selection by characteristic sets, as in Odyssey~\cite{montoya2017odyssey}, keeps only the relevant pairs of Q1 and Q5, but 3 to 6 times as many as \ac{SCOPE} on Q2 to Q4, whose endpoints differ by their values.
 On the two controls, \ac{SCOPE} keeps every pair of FedUP and the times do not differ significantly.
 Sending each endpoint one ASK query per star of the query with the filters on its variables, an extension of FedX, keeps exactly the pairs of \ac{SCOPE} on every query, but with 12 to 24 requests at query time, a number that grows with the endpoints, where \ac{SCOPE} sends none.
-\textbf{H2} is therefore supported.
+\textbf{H2} is therefore supported on this federation, though not against a summary as fine as the shapes on specialized FedShop.
 
 \paragraph{Regions and Their ASK Reach Prune Generated Shapes.}
 On LargeRDFBench, the second and third stages change no assignment, as no shape has two alternatives or a value constraint that a filter contradicts, so the pruning of S9 and S12 comes from the regions, as the profiles without stems prune S9 only.

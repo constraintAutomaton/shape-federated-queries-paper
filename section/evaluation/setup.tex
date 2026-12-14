@@ -20,7 +20,7 @@ and a fourteenth machine, with a 4-core Intel Xeon E3-1220 v3 and 16\,GB of memo
 Each query is run by every engine in its own process, once to load the summary and then 10 times on LargeRDFBench and 5 times on FedShop, the endpoints being restarted before each engine and query.
 A run times out after 1,200\,s on LargeRDFBench and after 120\,s on FedShop, and the memory of the engine is limited to 8\,GB and 12\,GB respectively.
 The controlled federation and the path profile run on a single machine, their endpoints in local QLever servers, the first with 10 repetitions and the second once per query, with the timeout and restarts of FedShop.
-FedUP also runs there with a summary by authority and first path segment, as fine as the path profile, and with its own summary on the testbed.
+There, FedUP also runs with a summary by path, as fine as the path profile.
 
 \paragraph{Metrics.}
 A query is \emph{correct} when its answers equal the reference answers, which are the official results on LargeRDFBench and the answers over the union of the sources on FedShop and the controlled federation, and, for the queries of LargeRDFBench with a LIMIT and no official results, when it has as many answers as Comunica, whose own answers to them are then unchecked.
@@ -32,4 +32,4 @@ We compare selections by their (pattern, source) pairs and assignments rather th
 A query contributes the mean of its runs, and two engines are compared on the queries both answer correctly, by the ratio of their times on each query.
 As the ratios are far from normally distributed, we test them with the Wilcoxon signed-rank test~\cite{wilcoxon1945individual} on their logarithms, averaged per template on FedShop, whose instances are not independent, and report their geometric mean with a 95\% bootstrap confidence interval, which resamples the queries, or whole templates on FedShop.
 The numbers of correct answers of two engines are compared with an exact McNemar test on the queries only one of them answers correctly.
-The 18 tests on LargeRDFBench and FedShop, the 12 of \cref{tab:significance}, 4 McNemar tests, and 2 ablations, are corrected together with Holm's method~\cite{holm1979simple} at 5\%, and on the controlled federation, SCOPE and FedUP are compared per query on their 10 runs with the Mann-Whitney U test, Holm-corrected over the 7 queries.
+The 20 tests, the 12 of \cref{tab:significance}, 4 McNemar tests, 2 ablations, and 2 on the path profile, are corrected together with Holm's method~\cite{holm1979simple} at 5\%, and on the controlled federation, SCOPE and FedUP are compared per query on their 10 runs with the Mann-Whitney U test, Holm-corrected over the 7 queries.

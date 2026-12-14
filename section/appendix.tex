@@ -32,7 +32,7 @@ The shapes are not counted, as providers maintain them for other purposes, such 
 
 \section{Queries with OPTIONAL}\label{sec:appendix-optional}
 
-A query with OPTIONAL needs more care, since the solutions over the \acp{LCG} bind an optional part whenever the \acp{LCG} allow it, while in the data this part can be unmatched for some entities.
+A query with OPTIONAL needs more care, since a solution over the \acp{LCG} can bind an optional part that the data leaves unmatched for some entities.
 Pruning such a solution because of its optional part would remove its subplan, and with it the answers in which the optional part is unmatched.
 For instance, the query \texttt{?x a ex:User OPTIONAL \{ ?x foaf:age ?a FILTER(?a > 200) \}} has an answer for every user, which requires $e_1$ although no age above 200 satisfies the constraint of \texttt{ex:l3}.
 Condition~(ii) is therefore restricted to mandatory triple patterns, and so is the third stage.
