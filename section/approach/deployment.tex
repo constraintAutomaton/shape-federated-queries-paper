@@ -1,1 +1,5 @@
 \subsection{Deploying Shape-Guided Federation}\label{sec:deployment}
+
+A shape index can be prescriptive, written by the data provider and enforced when the data is produced~\cite{LabraGayo2023}, or descriptive, generated from the data by the provider or by a third party, which only needs the SPARQL endpoints, and it is published next to the service description of the endpoints, where validation and documentation reuse it too.
+The ASK reach depends on several endpoints, so the party federating them computes it and publishes it with \texttt{si:Reach}.
+A shape index remains valid as long as the data conforms to its shapes, whereas a HiBISCuS-type summary must be rebuilt whenever an authority or a predicate appears in an endpoint.

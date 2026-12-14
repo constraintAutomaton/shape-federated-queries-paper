@@ -1,7 +1,7 @@
 @InProceedings{staworko2015shex,
   author     = {Slawek Staworko and Iovka Boneva and Gayo, {Jos{\'e} Emilio Labra} and Samuel Hym and Prud'hommeaux, {Eric G.} and Solbrig, {Harold R.}},
   booktitle  = {18th International Conference on Database Theory, ICDT 2015, March 23-27, 2015, Brussels, Belgium},
-  title      = {Complexity and Expressiveness of ShEx for RDF},
+  title      = {Complexity and Expressiveness of {ShEx} for RDF},
   year       = {2015},
   pages      = {195--211},
   abstract   = {We study the expressiveness and complexity of Shape Expression Schema (ShEx), a novel schema formalism for RDF currently under development by W3C. A ShEx assigns types to the nodes of an RDF graph and allows to constrain the admissible neighborhoods of nodes of a given type with regular bag expressions (RBEs). We formalize and investigate two alternative semantics, multi- and single-type, depending on whether or not a node may have more than one type. We study the expressive power of ShEx and study the complexity of the validation problem. We show that the single-type semantics is strictly more expressive than the multi-type semantics, single-type validation is generally intractable and multi-type validation is feasible for a small (yet practical) subclass of RBEs. To curb the high computational complexity of validation, we propose a natural notion of determinism and show that multi-type validation for the class of deterministic schemas using single-occurrence regular bag expressions (SORBEs) is tractable.},
@@ -14,7 +14,7 @@
 @InProceedings{schwarte2011fedx,
   author       = {Schwarte, Andreas and Haase, Peter and Hose, Katja and Schenkel, Ralf and Schmidt, Michael},
   booktitle    = {International semantic web conference},
-  title        = {Fedx: Optimization techniques for federated query processing on linked data},
+  title        = {{FedX}: Optimization techniques for federated query processing on linked data},
   year         = {2011},
   organization = {Springer},
   pages        = {601--616},
@@ -24,12 +24,11 @@
 
 @inproceedings{charalambidis2015semagrow,
 author = {Charalambidis, Angelos and Troumpoukis, Antonis and Konstantopoulos, Stasinos},
-title = {SemaGrow: optimizing federated SPARQL queries},
+title = {{SemaGrow}: optimizing federated {SPARQL} queries},
 year = {2015},
 isbn = {9781450334624},
 publisher = {Association for Computing Machinery},
 address = {New York, NY, USA},
-url = {https://doi.org/10.1145/2814864.2814886},
 doi = {10.1145/2814864.2814886},
 abstract = {Processing SPARQL queries involves the construction of an efficient query plan to guide query execution. Alternative plans can vary in the resources and the amount of time that they need by orders of magnitude, making planning crucial for efficiency. On the other hand, the construction of optimal plans can become computationally intensive and it also operates upon detailed, difficult to obtain, metadata. In this paper we present Semagrow, a federated SPARQL querying system that uses metadata about the federated data sources in order to optimize query execution. We balance between a query optimizer that introduces little overhead, has appropriate fall backs in the absence of metadata, but at the same time produces optimal plans in as many situations as possible. Semagrow also exploits non-blocking and asynchronous stream processing technologies to achieve query execution efficiency and robustness. We also present and analyse empirical results using the FedBench benchmark to compare Semagrow against FedX and SPLENDID. Semagrow clearly outperforms SPLENDID and it is either on a par or much faster than FedX.},
 booktitle = {Proceedings of the 11th International Conference on Semantic Systems},
@@ -43,27 +42,25 @@ series = {SEMANTICS '15}
 @Article{saleem2018costfed,
   author   = {Muhammad Saleem and Alexander Potocki and Tommaso Soru and Olaf Hartig and Axel-Cyrille Ngonga Ngomo},
   journal  = {Procedia Computer Science},
-  title    = {CostFed: Cost-Based Query Optimization for SPARQL Endpoint Federation},
+  title    = {{CostFed}: Cost-Based Query Optimization for {SPARQL} Endpoint Federation},
   year     = {2018},
   issn     = {1877-0509},
-  note     = {Proceedings of the 14th International Conference on Semantic Systems 10th – 13th of September 2018 Vienna, Austria},
   pages    = {163-174},
   volume   = {137},
   abstract = {The runtime optimization of federated SPARQL query engines is of central importance to ensure the usability of the Web of Data in real-world applications. The efficient selection of sources (SPARQL endpoints in our case) as well as the generation of optimized query plans belong to the most important optimization steps in this respect. This paper presents CostFed, an index-assisted federation engine for federated SPARQL query processing. CostFed makes use of statistical information collected from endpoints to perform efficient source selection and cost-based query planning. In contrast to the state of the art, it relies on a non-linear model for the estimation of the selectivity of joins. Therewith, it is able to generate better plans than the state-of-the-art federation engines. Our experiments on the FedBench benchmark shows that CostFed is 3 to 121 times faster than the current federation engines.},
-  doi      = {https://doi.org/10.1016/j.procs.2018.09.016},
+  doi      = {10.1016/j.procs.2018.09.016},
   priority = {prio1},
-  url      = {https://www.sciencedirect.com/science/article/pii/S1877050918316211},
 }
 
 @inproceedings{publio2022ontolo,
-  title={Ontolo-CI: Continuous data validation with ShEx.},
+  title={{Ontolo-CI}: Continuous data validation with {ShEx}.},
   author={Publio, Gustavo Correa and Gayo, Jose Emilio Labra and Colunga, Guillermo Facundo and Menend{\'e}z, Pablo},
   booktitle={SEMANTiCS (Posters \& Demos)},
   year={2022}
 }
 
 @inproceedings{makelburg2025shacl,
-  title={SHACL Dashboard: Analyzing Data Quality Reports over Large-Scale Knowledge Graphs},
+  title={{SHACL} Dashboard: Analyzing Data Quality Reports over Large-Scale Knowledge Graphs},
   author={M{\"a}kelburg, Johannes and Zacouris, Zenon and Ke, Jin and Acosta, Maribel},
   booktitle={International Semantic Web Conference},
   pages={96--112},
@@ -71,9 +68,12 @@ series = {SEMANTICS '15}
   organization={Springer}
 }
 
-@article{cortes2025shacl,
-  title={Is SHACL Suitable for Data Quality Assessment?},
+@inproceedings{cortes2025shacl,
+  title={Is {SHACL} Suitable for Data Quality Assessment?},
   author={Cort{\'e}s, Carolina and Ehrlinger, Lisa and Etcheverry, Lorena and Naumann, Felix},
+  booktitle={Proceedings of the Workshop on Ontology Design and Patterns (WOP), co-located with ISWC 2025},
+  series={CEUR Workshop Proceedings},
+  volume={4093},
   year={2025}
 }
 
@@ -88,7 +88,7 @@ series = {SEMANTICS '15}
 
 @Misc{kashif2021,
   author        = {Rabbani, Kashif and Lissandrini, Matteo and Hose, Katja},
-  title         = {Optimizing SPARQL Queries using Shape Statistics},
+  title         = {Optimizing {SPARQL} Queries using Shape Statistics},
   year          = {2021},
   comment-id357 = {It's a really good paper that describe, and show how to use shape with added statistic plus global void statistic for query planning. I think it can easily be the based for my adaptative approach, I also think that there are some differences with this approach due to the adaptativity and the scoping of the data source.},
   doi           = {10.5441/002/EDBT.2021.59},
@@ -98,13 +98,12 @@ series = {SEMANTICS '15}
   publisher     = {OpenProceedings.org},
   ranking       = {rank5},
   readstatus    = {read},
-  url           = {https://openproceedings.org/2021/conf/edbt/p202.pdf},
 }
 
 @InProceedings{aimonierdavat:hal-04538238,
   author      = {Aimonier-Davat, Julien and Dang, Minh-Hoang and Molli, Pascal and N{\'e}delec, Brice and Skaf-Molli, Hala},
   booktitle   = {{The ACM Web Conference 2024 (WWW '24)}},
-  title       = {{FedUP: Querying Large-Scale Federations of SPARQL Endpoints}},
+  title       = {{FedUP: Querying Large-Scale Federations of {SPARQL} Endpoints}},
   year        = {2024},
   address     = {Singapore, Singapore},
   month       = May,
@@ -117,13 +116,12 @@ series = {SEMANTICS '15}
   pdf         = {https://hal.science/hal-04538238/file/paper.pdf},
   ranking     = {rank5},
   readstatus  = {read},
-  url         = {https://hal.science/hal-04538238},
 }
 
 @INPROCEEDINGS{Langegger2009,
   author={Langegger, Andreas and Woss, Wolfram},
   booktitle={2009 20th International Workshop on Database and Expert Systems Application},
-  title={RDFStats - An Extensible RDF Statistics Generator and Library},
+  title={{RDFStats} - An Extensible {RDF} Statistics Generator and Library},
   year={2009},
   volume={},
   number={},
@@ -145,7 +143,7 @@ series = {SEMANTICS '15}
 @InProceedings{cebiric2017framework,
   author    = {Cebiric, Sejla and Goasdou{\'e}, Fran{\c{c}}ois and Manolescu, Ioana},
   booktitle = {ISWC (Posters, Demos \& Industry Tracks)},
-  title     = {A framework for efficient representative summarization of RDF graphs},
+  title     = {A framework for efficient representative summarization of {RDF} graphs},
   year      = {2017},
   file      = {:papers/A Framework for Efﬁcient Representative.pdf:PDF},
 }
@@ -169,7 +167,7 @@ series = {SEMANTICS '15}
 }
 
 @misc{w3ConceptsAbstract,
-	author = {Richard Cyganiak, David Wood, Markus Lanthaler},
+	author = {Richard Cyganiak and David Wood and Markus Lanthaler},
 	title = {{R}{D}{F} 1.1 {C}oncepts and {A}bstract {S}yntax --- w3.org},
 	howpublished = {\url{https://www.w3.org/TR/rdf11-concepts/}},
 	year = {2014},
@@ -177,29 +175,32 @@ series = {SEMANTICS '15}
 }
 
 @misc{w3SPARQLQuery,
-	author = {Steve Harris, Andy Seaborne},
+	author = {Steve Harris and Andy Seaborne},
 	title = {{S}{P}{A}{R}{Q}{L} 1.1 {Q}uery {L}anguage --- w3.org},
-	howpublished = {\url{https://www.w3.org/{T}{R}/sparql11-query/}},
+	howpublished = {\url{https://www.w3.org/TR/sparql11-query/}},
 	year = {2013},
 	note = {[Accessed 13-04-2026]},
 }
 
-@article{hanski2025observations,
-  title={Observations on automated client-side query federation over Wikidata SPARQL endpoints},
+@inproceedings{hanski2025observations,
+  title={Observations on Automated Client-side Query Federation over {Wikidata} {SPARQL} Endpoints},
   author={Hanski, Jonni and Crum, Elias and Taelman, Ruben},
+  booktitle={Proceedings of the 5th Wikidata Workshop (Wikidata 2025), co-located with ISWC 2025},
+  series={CEUR Workshop Proceedings},
+  volume={4108},
   year={2025}
 }
 
 @misc{w3DescribingLinked,
 	author = {Keith Alexander and Richard Cyganiak and Michael Hausenblas and Jun Zhao},
 	title = {{D}escribing {L}inked {D}atasets with the {V}o{I}{D} {V}ocabulary --- w3.org},
-	howpublished = {\url{https://www.w3.org/{T}{R}/void/}},
+	howpublished = {\url{https://www.w3.org/TR/void/}},
 	year = {2011},
 	note = {[Accessed 13-04-2026]},
 }
 
 @inproceedings{dang2023fedshop,
-  title={FedShop: a benchmark for testing the scalability of SPARQL federation engines},
+  title={{FedShop}: a benchmark for testing the scalability of {SPARQL} federation engines},
   author={Dang, Minh-Hoang and Aimonier-Davat, Julien and Molli, Pascal and Hartig, Olaf and Skaf-Molli, Hala and Le Crom, Yotlan},
   booktitle={International Semantic Web Conference},
   pages={285--301},
@@ -210,21 +211,19 @@ series = {SEMANTICS '15}
 @Article{BuilAranda2013,
   author   = {Carlos Buil-Aranda and Marcelo Arenas and Oscar Corcho and Axel Polleres},
   journal  = {Journal of Web Semantics},
-  title    = {Federating queries in SPARQL 1.1: Syntax, semantics and evaluation},
+  title    = {Federating queries in {SPARQL} 1.1: Syntax, semantics and evaluation},
   year     = {2013},
   issn     = {1570-8268},
-  note     = {Special Section on the Semantic and Social Web},
   number   = {1},
   pages    = {1-17},
   volume   = {18},
   abstract = {Given the sustained growth that we are experiencing in the number of SPARQL endpoints available, the need to be able to send federated SPARQL queries across these has also grown. To address this use case, the W3C SPARQL working group is defining a federation extension for SPARQL 1.1 which allows for combining graph patterns that can be evaluated over several endpoints within a single query. In this paper, we describe the syntax of that extension and formalize its semantics. Additionally, we describe how a query evaluation system can be implemented for that federation extension, describing some static optimization techniques and reusing a query engine used for data-intensive science, so as to deal with large amounts of intermediate and final results. Finally we carry out a series of experiments that show that our optimizations speed up the federated query evaluation process.},
-  doi      = {https://doi.org/10.1016/j.websem.2012.10.001},
+  doi      = {10.1016/j.websem.2012.10.001},
   keywords = {SPARQL 1.1, Distributed data management, Distributed query processing, RDF},
-  url      = {https://www.sciencedirect.com/science/article/pii/S157082681200114X},
 }
 
 @misc{w3SPARQLFederated,
-	author = {Eric Prud'hommeaux, Carlos Buil-Aranda},
+	author = {Eric Prud'hommeaux and Carlos Buil-Aranda},
 	title = {{S}{P}{A}{R}{Q}{L} 1.1 {F}ederated {Q}uery --- w3.org},
 	howpublished = {\url{https://www.w3.org/TR/2013/REC-sparql11-federated-query-20130321/}},
 	year = {2013},
@@ -238,8 +237,7 @@ volume = {41},
 pages = {9-29},
 year = {2016},
 issn = {1570-8268},
-doi = {https://doi.org/10.1016/j.websem.2016.10.001},
-url = {https://www.sciencedirect.com/science/article/pii/S1570826816300476},
+doi = {10.1016/j.websem.2016.10.001},
 author = {Olaf Hartig and Jorge Pérez},
 keywords = {Linked Data, Query language, Foundations, SPARQL, Queries},
 abstract = {The Web of Linked Data is composed of tons of RDF documents interlinked to each other forming a huge repository of distributed semantic data. Effectively querying this distributed data source is an important open problem in the Semantic Web area. In this paper, we propose LDQL, a declarative language to query Linked Data on the Web. One of the novelties of LDQL is that it expresses separately (i) patterns that describe the expected query result, and (ii) Web navigation paths that select the data sources to be used for computing the result. We present a formal syntax and semantics, prove equivalence rules, and study the expressiveness of the language. In particular, we show that LDQL is strictly more expressive than all the query formalisms that have been proposed previously for Linked Data on the Web. We also study some computability issues regarding LDQL. We first prove that when considering the Web of Linked Data as a fully accessible graph, the evaluation problem for LDQL can be solved in polynomial time. Nevertheless, when the limited data access capabilities of Web clients are considered, the scenario changes drastically; there are LDQL queries for which a complete execution is not possible in practice. We formally study this issue and provide a sufficient syntactic condition to avoid this problem; queries satisfying this condition are ensured to have a procedure to be effectively evaluated over the Web of Linked Data.}
@@ -269,13 +267,12 @@ abstract = {The Web of Linked Data is composed of tons of RDF documents interlin
   doi       = {10.1007/978-3-662-58415-6_3},
   file      = {:papers/Statistical Relation Cardinality Bounds in Knowledge Bases.pdf:PDF},
   priority  = {prio1},
-  url       = {https://doi.org/10.1007/978-3-662-58415-6_3},
 }
 
 @Article{yuksel2015analysis,
   author     = {Yuksel, Asim Sinan and Cankaya, Ibrahim Arda and Yuksel, Mehmet Erkan},
   journal    = {International Journal of Information Engineering and Electronic Business},
-  title      = {An analysis of RDF storage models and query optimization techniques},
+  title      = {An analysis of {RDF} storage models and query optimization techniques},
   year       = {2015},
   number     = {2},
   pages      = {20},
@@ -289,7 +286,7 @@ abstract = {The Web of Linked Data is composed of tons of RDF documents interlin
 @InProceedings{abdelaziz2017query,
   author    = {Abdelaziz, Ibrahim and Mansour, Essam and Ouzzani, Mourad and Aboulnaga, Ashraf and Kalnis, Panos},
   booktitle = {2017 IEEE 33rd International Conference on Data Engineering (ICDE)},
-  title     = {Query Optimizations over Decentralized RDF Graphs},
+  title     = {Query Optimizations over Decentralized {RDF} Graphs},
   year      = {2017},
   pages     = {139-142},
   doi       = {10.1109/ICDE.2017.59},
@@ -301,7 +298,7 @@ abstract = {The Web of Linked Data is composed of tons of RDF documents interlin
 @InProceedings{zouaghi2020query,
   author    = {Zouaghi, Ishaq and Mesmoudi, Amin and Galicia, Jorge and Bellatreche, Ladjel and Aguili, Taoufik},
   booktitle = {DOLAP},
-  title     = {Query optimization for large scale clustered RDF data.},
+  title     = {Query optimization for large scale clustered {RDF} data.},
   year      = {2020},
   pages     = {56--65},
   file      = {:papers/Query Optimization for Large Scale Clustered RDF Data.pdf:PDF},
@@ -324,13 +321,12 @@ abstract = {The Web of Linked Data is composed of tons of RDF documents interlin
   location  = {Nantes, France},
   numpages  = {11},
   priority  = {prio1},
-  url       = {https://doi.org/10.1145/1353343.1353404},
 }
 
 @InProceedings{saleem2014hibiscus,
   author       = {Saleem, Muhammad and Ngonga Ngomo, Axel-Cyrille},
   booktitle    = {European semantic web conference},
-  title        = {Hibiscus: Hypergraph-based source selection for sparql endpoint federation},
+  title        = {{HiBISCuS}: Hypergraph-based source selection for {SPARQL} endpoint federation},
   year         = {2014},
   organization = {Springer},
   pages        = {176--191},
@@ -340,8 +336,8 @@ abstract = {The Web of Linked Data is composed of tons of RDF documents interlin
 
 @Article{gorlitz2011splendid,
   author  = {G{\"o}rlitz, Olaf and Staab, Steffen},
-  journal = {COLD},
-  title   = {SPLENDID: SPARQL Endpoint Federation Exploiting VOID Descriptions.},
+  journal = {CEUR Workshop Proceedings (COLD)},
+  title   = {{SPLENDID}: {SPARQL} Endpoint Federation Exploiting {VoID} Descriptions.},
   year    = {2011},
   volume  = {782},
   file    = {:papers/SPLENDID_SPARQL Endpoint Federation Exploiting.pdf:PDF},
@@ -350,7 +346,7 @@ abstract = {The Web of Linked Data is composed of tons of RDF documents interlin
 @Article{lusail2017,
   author     = {Abdelaziz, Ibrahim and Mansour, Essam and Ouzzani, Mourad and Aboulnaga, Ashraf and Kalnis, Panos},
   journal    = {Proc. VLDB Endow.},
-  title      = {Lusail: a system for querying linked data at scale},
+  title      = {{Lusail}: a system for querying linked data at scale},
   year       = {2017},
   issn       = {2150-8097},
   month      = dec,
@@ -364,7 +360,6 @@ abstract = {The Web of Linked Data is composed of tons of RDF documents interlin
   numpages   = {14},
   priority   = {prio1},
   publisher  = {VLDB Endowment},
-  url        = {https://doi.org/10.1145/3186728.3164144},
 }
 
 @InProceedings{Mendelzon1996,
@@ -382,7 +377,7 @@ abstract = {The Web of Linked Data is composed of tons of RDF documents interlin
   author    = {Gayo, Jose Emilio Labra and Prud'hommeaux, Eric and Boneva, Iovka and Kontokostas, Dimitris},
   pages     = {233--266},
   publisher = {Springer International Publishing},
-  title     = {Comparing ShEx and SHACL},
+  title     = {Comparing {ShEx} and SHACL},
   year      = {2018},
   address   = {Cham},
   isbn      = {978-3-031-79478-0},
@@ -391,7 +386,6 @@ abstract = {The Web of Linked Data is composed of tons of RDF documents interlin
   doi       = {10.1007/978-3-031-79478-0_7},
   file      = {:papers/Comparing ShEx and SHACL.pdf:PDF},
   groups    = {shape},
-  url       = {https://doi.org/10.1007/978-3-031-79478-0_7},
 }
 
 @InProceedings{Boneva2017,
@@ -426,22 +420,26 @@ abstract = {The Web of Linked Data is composed of tons of RDF documents interlin
 
 @article{LabraGayo2023,
   author    = {Labra-Gayo, Jose Emilio and Waagmeester, Andra and Iglesias-Pr{\'e}stamo, {\'A}ngel and Yamamoto, Yasunori and Katayama, Toshiaki and Liener, Thomas and Unni, Deepak and Bolleman, Jerven and Aoki-Kinoshita, Kiyoko Flora and Prud'hommeaux, Eric},
-  title     = {RDF Data Integration using Shape Expressions},
+  title     = {{RDF} Data Integration using Shape Expressions},
   year      = {2023},
   doi       = {10.37044/osf.io/md73k},
   publisher = {Center for Open Science},
 }
 
-@article{fernandez2023extracting,
+@inproceedings{fernandez2023extracting,
   author    = {Fern{\'a}ndez-{\'A}lvarez, Daniel and Yamamoto, Yasunori and Labra-Gayo, Jose Emilio and Waagmeester, Andra},
-  title     = {Extracting Shapes from Large RDF Data Collections},
-  year      = {2023},
+  title     = {Extracting Shapes from Large {RDF} Data Collections},
+  booktitle = {Proceedings of the 15th International Conference on Semantic Web Applications and Tools for Health Care and Life Sciences (SWAT4HCLS 2024)},
+  series    = {CEUR Workshop Proceedings},
+  volume    = {3890},
+  pages     = {66--75},
+  year      = {2024},
 }
 
 @InProceedings{Abbas2018,
   author    = {Abbas, Abdullah and Genev{\`e}s, Pierre and Roisin, C{\'e}cile and Laya{\"i}da, Nabil},
   booktitle = {Web Engineering},
-  title     = {Selectivity Estimation for SPARQL Triple Patterns with Shape Expressions},
+  title     = {Selectivity Estimation for {SPARQL} Triple Patterns with Shape Expressions},
   year      = {2018},
   pages     = {195--209},
   publisher = {Springer},
@@ -469,12 +467,11 @@ abstract = {The Web of Linked Data is composed of tons of RDF documents interlin
   doi       = {10.1007/978-3-031-79478-0_6},
   file      = {:papers/applications.pdf:PDF},
   groups    = {shape},
-  url       = {https://doi.org/10.1007/978-3-031-79478-0_6},
 }
 
 
 @inproceedings{cheng2020fedqpl,
-  title     = {FedQPL: a language for logical query plans over heterogeneous federations of RDF data sources},
+  title     = {{FedQPL}: a language for logical query plans over heterogeneous federations of {RDF} data sources},
   author    = {Cheng, Sijin and Hartig, Olaf},
   booktitle = {Proceedings of the 22nd International Conference on Information Integration and Web-based Applications \& Services},
   pages     = {436--445},
@@ -498,7 +495,7 @@ abstract = {The Web of Linked Data is composed of tons of RDF documents interlin
 }
 
 @inproceedings{montoya2017odyssey,
-  title={The Odyssey approach for optimizing federated SPARQL queries},
+  title={The {Odyssey} approach for optimizing federated {SPARQL} queries},
   author={Montoya, Gabriela and Skaf-Molli, Hala and Hose, Katja},
   booktitle={International semantic web conference},
   pages={471--489},
@@ -507,7 +504,7 @@ abstract = {The Web of Linked Data is composed of tons of RDF documents interlin
 }
 
 @incollection{endris2018querying,
-  title={Querying interlinked data by bridging RDF molecule templates},
+  title={Querying interlinked data by bridging {RDF} molecule templates},
   author={Endris, Kemele M and Galkin, Mikhail and Lytra, Ioanna and Mami, Mohamed Nadjib and Vidal, Maria-Esther and Auer, S{\"o}ren},
   booktitle={Transactions on Large-Scale Data-and Knowledge-Centered Systems XXXIX: Special Issue on Database-and Expert-Systems Applications},
   pages={1--42},
@@ -532,3 +529,84 @@ abstract = {The Web of Linked Data is composed of tons of RDF documents interlin
 
 
 @Comment{jabref-meta: databaseType:bibtex;}
+
+@article{saleem2018largerdfbench,
+  author  = {Saleem, Muhammad and Hasnain, Ali and Ngonga Ngomo, Axel-Cyrille},
+  title   = {{LargeRDFBench}: A Billion Triples Benchmark for {SPARQL} Endpoint Federation},
+  journal = {Journal of Web Semantics},
+  volume  = {48},
+  pages   = {85--125},
+  year    = {2018},
+}
+
+@inproceedings{taelman2018comunica,
+  author    = {Taelman, Ruben and Van Herwegen, Joachim and Vander Sande, Miel and Verborgh, Ruben},
+  title     = {Comunica: A Modular {SPARQL} Query Engine for the Web},
+  booktitle = {The Semantic Web -- ISWC 2018},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {11137},
+  pages     = {239--255},
+  publisher = {Springer},
+  year      = {2018},
+}
+
+@inproceedings{bast2017qlever,
+  author    = {Bast, Hannah and Buchhold, Bj{\"o}rn},
+  title     = {{QLever}: A Query Engine for Efficient {SPARQL}+Text Search},
+  booktitle = {Proceedings of the 2017 ACM Conference on Information and Knowledge Management (CIKM)},
+  pages     = {647--656},
+  year      = {2017},
+}
+
+@article{fernandez2022shexer,
+  author  = {Fern{\'a}ndez-{\'A}lvarez, Daniel and Labra-Gayo, Jose Emilio and Gayo-Avello, Daniel},
+  title   = {Automatic Extraction of Shapes Using {sheXer}},
+  journal = {Knowledge-Based Systems},
+  volume  = {238},
+  pages   = {107975},
+  year    = {2022},
+}
+
+@article{holm1979simple,
+  author  = {Holm, Sture},
+  title   = {A Simple Sequentially Rejective Multiple Test Procedure},
+  journal = {Scandinavian Journal of Statistics},
+  volume  = {6},
+  number  = {2},
+  pages   = {65--70},
+  year    = {1979},
+}
+
+@article{wilcoxon1945individual,
+  author  = {Wilcoxon, Frank},
+  title   = {Individual Comparisons by Ranking Methods},
+  journal = {Biometrics Bulletin},
+  volume  = {1},
+  number  = {6},
+  pages   = {80--83},
+  year    = {1945},
+}
+
+@inproceedings{acosta2011anapsid,
+  author    = {Maribel Acosta and Maria-Esther Vidal and Tomas Lampo and Julio Castillo and Edna Ruckhaus},
+  title     = {{ANAPSID}: An Adaptive Query Processing Engine for {SPARQL} Endpoints},
+  booktitle = {The Semantic Web -- {ISWC} 2011},
+  series    = {Lecture Notes in Computer Science},
+  volume    = {7031},
+  pages     = {18--34},
+  publisher = {Springer},
+  year      = {2011},
+  doi       = {10.1007/978-3-642-25073-6_2},
+}
+
+@inproceedings{lieber2020statistics,
+  author    = {Sven Lieber and Ben De Meester and Anastasia Dimou and Ruben Verborgh},
+  title     = {Statistics about Data Shape Use in {RDF} Data},
+  booktitle = {Proceedings of the ISWC 2020 Demos and Industry Tracks},
+  series    = {CEUR Workshop Proceedings},
+  volume    = {2721},
+  pages     = {330--335},
+  year      = {2020},
+}
+
+

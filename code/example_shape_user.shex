@@ -1,0 +1,10 @@
+ex:UserShape [user:~] AND CLOSED {
+  a [ex:User] ;
+  ( foaf:name LITERAL
+  | foaf:givenName xsd:string ;
+    foaf:familyName xsd:string ) ;
+  foaf:age xsd:integer
+    MAXINCLUSIVE 150 ? ;
+  ex:hobby @ex:HobbyShape * ;
+  foaf:knows IRI *
+}

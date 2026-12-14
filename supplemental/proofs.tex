@@ -1,0 +1,207 @@
+\documentclass[runningheads]{llncs}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{newtxtext}
+\usepackage[varvw]{newtxmath}
+\usepackage{hyperref}
+\usepackage{cleveref}
+
+\DeclareMathOperator{\freq}{req}
+\DeclareMathOperator{\fmu}{mu}
+\DeclareMathOperator{\fmj}{mj}
+\DeclareMathOperator{\fleftjoin}{leftjoin}
+\DeclareMathOperator{\sols}{sols}
+
+\begin{document}
+\title{Can RDF Data Shapes Replace Federation Summaries? Source Selection with SCOPE\\ Supplemental Material: Full Proofs}
+\titlerunning{SCOPE: Full Proofs}
+\author{Anonymous}
+\institute{Anonymous}
+\maketitle
+
+This document gives the full proofs of the two propositions of the paper.
+It uses the definitions and the numbering of the paper, which we recall where they are used.
+Throughout, $SI$ is a complete shape index, $E_{SI}$ the endpoints it maps, $\mathit{KG}(e)$ the KG of an endpoint $e$,
+and $G_i = \bigcup_{e \in \mathit{IRI}_i} \mathit{KG}(e)$ the KG over which conformance to a shape $s_i = (t_i, C_{E,i}, \mathit{TC}_i)$ is evaluated.
+
+\section{Assumptions}\label{sec:assumptions}
+
+The soundness proposition holds under the following assumptions, stated in the paper, which (A4) to (A7) make precise.
+\begin{description}
+  \item[(A1) Coverage.] Every triple of every endpoint is described by a shape of that endpoint, so Equation~(1) of the paper holds.
+  \item[(A2) Conformance.] Every entity selected by $t_i$ over $G_i$ conforms to $s_i$ over $G_i$, a reference $@s_k$ being checked over $G_k$, and an object conforming to $s_k$ by a reference is selected by $t_k$ over $G_k$.
+  \item[(A3) Closed shapes.] The shapes are closed, as in Definition~3 of the paper, so an entity conforming to $s_i$ satisfies an alternative $A_j \in \mathit{TC}_i$ and the object of each of its triples $(x, p, o) \in G_i$ satisfies $C_O$ for some $(p, C_O, r) \in A_j$.
+  \item[(A4) Blank nodes.] The blank nodes of different endpoints are distinct, the federation being the union of their KGs with blank nodes standardized apart, a blank node is described by the shapes of the endpoint that stores it, it is selected by at most one shape of that endpoint, and a blank node that is the object of a triple is constrained by references to a single shape.
+  \item[(A5) Sound decisions.] The constraint solver of the third stage removes a solution only when its conditions certainly have no solution in the ranges of its variables, and it keeps the solution when it times out or when a filter uses a function it cannot decide.
+  \item[(A6) ASK reach.] The ASK reach is only computed for the options of shapes whose targets select no blank node, and a region is removed from $N(c)$ only when every ASK query about it answers negatively. An ASK query that fails counts as positive, and the ASK reach is computed on the current data of the endpoints, so it is recomputed or dropped when their data changes.
+  \item[(A7) Predicate variables.] A variable in predicate position occurs in no subject or object position.
+\end{description}
+
+\section{Soundness of SCOPE}
+
+\begin{proposition}[Proposition 1 of the paper]
+Under the assumptions of \cref{sec:assumptions}, for every solution $\mu$ over the federation of a graph pattern $Q$ built from basic graph patterns with FILTER, UNION, and OPTIONAL,
+the plan of SCOPE contains a subplan that sends each triple pattern $\mathit{tp}$ that $\mu$ matches to an endpoint storing $\mu(\mathit{tp})$.
+\end{proposition}
+
+We first prove the proposition for a basic graph pattern with filters, in four lemmas following the rewriting and the three stages, and then extend it to UNION and OPTIONAL.
+Let $Q$ be a basic graph pattern with filters, $\mu$ a solution of $Q$ over the federation, and, for each triple pattern $\mathit{tp}$ of $Q$, $e_{\mathit{tp}}$ an endpoint with $\mu(\mathit{tp}) \in \mathit{KG}(e_{\mathit{tp}})$, which exists since the federation is the union of the KGs of its members.
+
+\paragraph{Regions of the terms.}
+For an IRI $x$, let $R(x) = \{ s \in \mathrm{dom}(SI) \mid x \in \mathit{ent}(s) \}$.
+When $R(x) \neq \emptyset$, $x \in \rho_{R(x)}$ by Definition~4 of the paper, so $\rho_{R(x)}$ is non-empty and $r_{R(x)}$ is the region of $x$, which depends on $x$ only.
+
+\begin{lemma}[Entities]\label{lem:entities}
+Let $(x, p, o) \in \mathit{KG}(e)$.
+There is a shape $s_i$ with $e \in \mathit{IRI}_i$ and $x \in t_i(G_i)$, and for any such shape, $x$ conforms to $s_i$ over $G_i$ and there is an alternative $A_j \in \mathit{TC}_i$ that accepts every triple of $x$ in $\mathit{KG}(e)$.
+If $x$ is an IRI, then $s_i \in R(x)$, so $r_{R(x)} \in \mathit{reg}(s_i) \subseteq \mathit{subj}(s_i)$.
+\end{lemma}
+
+\begin{proof}
+By (A1), $(x, p, o)$ is described by a shape $s_i$ with $e \in \mathit{IRI}_i$, so $x \in t_i(G_i)$.
+By (A2), $x$ conforms to $s_i$ over $G_i$, so by (A3) there is an alternative $A_j$ whose triple constraints accept the object of every triple of $x$ in $G_i$, and $\mathit{KG}(e) \subseteq G_i$ since $e \in \mathit{IRI}_i$.
+If $x$ is an IRI, $x \in t_i(G_i) \subseteq \mathit{sel}(t_i)$ and $x$ satisfies $C_{E,i}$, so $x \in \mathit{ent}(s_i)$ and $s_i \in R(x)$.
+\end{proof}
+
+For each subject $x$ of a triple $\mu(\mathit{tp})$ and its endpoint $e = e_{\mathit{tp}}$, we fix one shape $s(x, e)$ and one alternative $A(x, e)$ given by \cref{lem:entities}, the same for every triple pattern whose triple has subject $x$ and endpoint $e$.
+
+\paragraph{The mapping to the LCGs.}
+Let $Q'$ be the rewriting of $Q$, in which each constant $c$ in subject or object position becomes a variable $x_c$, each object occurrence of a variable, $x_c$ included, becomes a fresh variable unless the variable also occurs as a subject and the occurrence is \emph{covered}, a subject occurrence of the variable being matched by every solution that matches it, or is the only \emph{uncovered} occurrence of the variable, and the filters are removed.
+Let $\mu'$ be the solution mapping of $Q'$ that gives each variable the term $\mu$ gives to the variable or constant it replaces, so that $\mu'(\mathit{tp}') = \mu(\mathit{tp})$ for the rewriting $\mathit{tp}'$ of each triple pattern $\mathit{tp}$.
+We define a mapping $h$ from the variables of $Q'$ to the terms of the LCGs.
+Let $v$ be a variable of $Q'$ with $\mu'(v) = o$.
+\begin{itemize}
+  \item If $\mu'$ matches a triple pattern of $Q'$ with $v$ as subject, then $o$ is the subject of a triple of an endpoint. If $o$ is an IRI, $h(v) = r_{R(o)}$, and if $o$ is a blank node, $h(v) = n_i$ for the shape $s_i$ that selects it in the endpoint that stores it, which exists and is unique by \cref{lem:entities} and (A4).
+  \item Otherwise $\mu'$ matches $v$ only in object position, and only at uncovered occurrences, since matching a covered one matches a subject occurrence too, and the rewriting leaves at most one uncovered occurrence per variable, so $\mu'$ matches $v$ once, as the object of a triple pattern $\mathit{tp}'$, whose triple $(x, p, o)$ is accepted by the alternative $A(x, e_{\mathit{tp}})$ of $s(x, e_{\mathit{tp}})$, through a triple constraint $\tau = (p, C_O, r)$, and we fix once an option $c \in C_O$ that $o$ satisfies, a reference when $o$ satisfies one.
+  We let $h(v) = n_k$ if $o$ is a blank node, which $c = @s_k$ by (A4), and otherwise $h(v) = r_{R(o)}$ if $c = @s_k$, $h(v) = o$ if $c$ is the single allowed value $o$, and $h(v) = \iota_{C_O}$ otherwise.
+\end{itemize}
+A variable in predicate position keeps its predicate, and we extend $h$ to the terms of $Q'$ that are not variables, predicates, by the identity.
+
+\begin{lemma}[Objects]\label{lem:objects}
+For each triple pattern $\mathit{tp}'$ of $Q'$ with $\mu'(\mathit{tp}') = (x, p, o)$, stored in $e = e_{\mathit{tp}}$ and accepted by the triple constraint $\tau = (p, C_O, r)$ of $A(x, e)$, and for the object $w$ of $\mathit{tp}'$, $h(w) \in \mathit{obj}(\tau)$, taking the LCGs with or without the ASK reach.
+\end{lemma}
+
+\begin{proof}
+Let $c \in C_O$ be the option fixed in the definition of $h$ when $w$ occurs only as this object, and otherwise any option that $o$ satisfies.
+If $c = @s_k$, then $o$ conforms to $s_k$ over $G_k$, so $o \in t_k(G_k)$ by (A2).
+If $o$ is a blank node, $h(w) = n_k$ and $t_k$ selects a blank node, so $n_k \in \mathit{subj}(s_k) = \mathit{obj}(c)$.
+If $o$ is an IRI, it satisfies $C_{E,k}$, so $o \in \mathit{ent}(s_k)$, $s_k \in R(o)$, and $h(w) = r_{R(o)} \in \mathit{reg}(s_k) \subseteq \mathit{obj}(c)$, whether $w$ occurs in subject position or not.
+If $c$ is not a reference and $w$ occurs only as this object, $h(w)$ is $o$ or $\iota_{C_O}$, which are in $\mathit{obj}(c)$ by Definition~5 of the paper.
+Otherwise $w$ occurs in subject position, so $o$ is an IRI, the subject of a triple $(o, p', o')$ of an endpoint $e'$, and $h(w) = r_{R(o)}$.
+By \cref{lem:entities}, $o \in \mathit{ent}(s')$ for a shape $s'$ of $e'$, so $R(o) \neq \emptyset$, and $c$ admits $o \in \rho_{R(o)}$, so $r_{R(o)} \in N(c)$ without the ASK reach.
+With the ASK reach, $r_{R(o)}$ is kept by (A6).
+Indeed, if $s(x, e)$ selects blank nodes no ASK query is sent for it, and otherwise $x$ is an IRI of $\mathit{ent}(s(x, e))$, $o$ is an object of $p$ for $x$ in $e$, $o \in \rho_{R(o)}$, and $o$ is the subject of a triple in $e'$, an endpoint of the shape $s' \in R(o)$, so the ASK query for the pair $(e, e')$ answers positively.
+In all cases, $h(w) \in \mathit{obj}(c) \subseteq \mathit{obj}(\tau)$.
+\end{proof}
+
+\begin{lemma}[First and second stages]\label{lem:stages12}
+Let $\lambda$ assign to each triple pattern $\mathit{tp}'$ of $Q'$ with $\mu'(\mathit{tp}') = (x, p, o)$ the endpoint $e_{\mathit{tp}}$ and the LCG $\ell_{\mathit{tp}'} = \pi(h(s), s(x, e_{\mathit{tp}}))$ for the subject $s$ of $\mathit{tp}'$.
+Then $(h \circ \mu', \lambda) \in S_1$, and, with the refined LCGs $\pi(h(s), (t_i, C_{E,i}, \{A(x, e_{\mathit{tp}})\}))$ instead, it is in $S_2$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathit{tp}'$ be a triple pattern of $Q'$ with subject $s$ and $\mu'(\mathit{tp}') = (x, p, o)$, and $s_i = s(x, e_{\mathit{tp}})$.
+By construction of $h$ and \cref{lem:entities}, $h(s) \in \mathit{subj}(s_i)$, so $\pi(h(s), s_i) \in \sigma(s_i)$, and $e_{\mathit{tp}} \in \mathit{IRI}_i$, so $\pi(h(s), s_i) \in \Psi(SI)(e_{\mathit{tp}})$ and $e_{\mathit{tp}} \in E(\ell_{\mathit{tp}'})$.
+The triple constraint $\tau$ of $A(x, e_{\mathit{tp}})$ accepting $(x, p, o)$ is in an alternative of $s_i$, and by \cref{lem:objects}, $h(o') \in \mathit{obj}(\tau)$ for the object $o'$ of $\mathit{tp}'$, so $(h(s), p, h(o')) = (h \circ \mu')(\mathit{tp}') \in S_{\ell_{\mathit{tp}'}}$, which is condition~(i) of Definition~7.
+For condition~(ii), two triple patterns with the same subject $s$ whose endpoints are the same $e$ have triples with the same subject $x = \mu'(s)$, so they are assigned the same shape $s(x, e)$, and the same LCG $\pi(h(s), s(x, e))$.
+Hence $(h \circ \mu', \lambda) \in S_1$.
+The refined LCG of $A(x, e_{\mathit{tp}})$ is in $\sigma(s_i)$ for the refined level and contains $(h(s), p, h(o'))$, since $\tau \in A(x, e_{\mathit{tp}})$, and its shape is assigned by the solution of $S_1$ above, so the second stage explores it.
+The same argument for conditions~(i) and~(ii) gives the solution in $S_2$, with the same endpoints, so it yields the same subplan.
+\end{proof}
+
+\begin{lemma}[Third stage]\label{lem:stage3}
+The solution of $S_2$ of \cref{lem:stages12} is kept by the third stage.
+\end{lemma}
+
+\begin{proof}
+Let $z_v = \mu'(v)$ for each variable $v$ of $Q'$.
+Each $z_v$ is in the range of $h(v)$.
+A region $r_{R(o)}$ ranges over $\rho_{R(o)} \ni o$, a shape identifier $n_k$ over the blank nodes selected by $s_k$, which include $o$, an allowed value over itself, and an identifier $\iota_{C_O}$ over the terms satisfying $C_O$, which $o$ does since it satisfies an option of $C_O$, the constraints of $\ell_{\mathit{tp}'}$ mapping $\iota_{C_O}$ to $C_O$.
+These terms satisfy the conditions removed by the rewriting.
+$z_{x_c} = \mu(c) = c$, the fresh variables of a same variable all take the term $\mu$ gives to it, and the filters of $Q$ hold for $\mu$, so they hold with each variable $v$ replaced by $z_v$.
+The conditions thus have a solution in the ranges, and by (A5), the solution is kept.
+\end{proof}
+
+By \cref{lem:stages12,lem:stage3}, the plan of SCOPE contains the subplan $\varphi_\lambda = \fmj(\{ \freq_{\mathit{tp}'}^{e_{\mathit{tp}}} \mid \mathit{tp}' \in Q' \})$, which sends each triple pattern to an endpoint storing its triple under $\mu$.
+This proves the proposition for a basic graph pattern with filters.
+
+\paragraph{Nested patterns.}
+We extend the proposition to any graph pattern built from basic graph patterns with FILTER, joins, UNION, and OPTIONAL, at any depth, as the queries of the evaluation join basic graph patterns with UNIONs and nest OPTIONALs in both operands of other OPTIONALs.
+The plan follows the structure of the query, as described in Appendix~D of the paper.
+For a pattern $P$, an \emph{assignment} of $P$ maps its mandatory triple patterns to endpoints, and a subplan of $P$ \emph{has} the assignment that sends its requests of mandatory triple patterns to these endpoints.
+We prove, by induction on the structure of $P$, the two following claims for every subpattern $P$ of $Q$, the triple patterns of $P$ being mandatory in $P$ when they are outside the right operand of every OPTIONAL of $P$.
+\begin{description}
+  \item[(a)] Every solution returned by a subplan of $P$ over the federation is a solution of $P$ over the federation.
+  \item[(b)] For every solution $\mu$ of $P$ over the federation and every assignment $\alpha$ of $P$ sending each mandatory triple pattern that $\mu$ matches to an endpoint storing its triple under $\mu$, the plan of $P$ contains a subplan with the assignment $\alpha$ that returns $\mu$ and sends every triple pattern that $\mu$ matches to an endpoint storing its triple.
+\end{description}
+Claim (b) for $Q$ is the proposition, and claim (a) shows in addition that the plan returns no solution that $Q$ does not have, up to multiplicities.
+
+\emph{Basic graph patterns with filters.}
+A subplan sends each triple pattern to an endpoint, so the triples it matches are in the federation and its solutions satisfy the filters, which gives (a).
+For (b), the construction of \cref{lem:stages12,lem:stage3} holds for any endpoints $e_{\mathit{tp}}$ storing the triples that $\mu$ matches, so for $\alpha$, and yields a subplan with this assignment that returns $\mu$.
+
+\emph{Joins and UNION.}
+By Definition~7 of the paper, a solution over the LCGs follows the UNION branches and binds the OPTIONAL operands that the corresponding solution of the data follows and binds, and the lemmas only involve the triple patterns that $\mu$ matches.
+The subplan of a join is the join of subplans of its operands with the same assignment, and that of a UNION is the subplan of one branch, so (a) and (b) follow from those of the operands, $\mu$ being the union of compatible solutions of the operands of a join, and a solution of one branch of a UNION.
+
+\emph{OPTIONAL.}
+Let $P = P_1 \mathbin{\mathrm{OPTIONAL}_R} P_2$, where $P_1$ and $P_2$ may themselves contain joins, UNIONs, and OPTIONALs, and $R$ is the filter of the OPTIONAL operand.
+For each assignment $\alpha$ of $P$, which is an assignment of $P_1$, the plan contains $\fleftjoin_{R}(\varphi_1, \fmu(\Phi_2))$, where $\varphi_1$ is a subplan of $P_1$ with the assignment $\alpha$ and $\Phi_2$ holds the subplans of $P_2$ of the solutions over the LCGs that extend $\alpha$.
+The third stage and condition~(ii) only constrain the mandatory triple patterns of $P$, and the condition $z_{x_c} = c$ of a triple pattern of $P_2$ only restricts the match of that triple pattern, so whether a solution over the LCGs is kept does not depend on how it matches $P_2$.
+The right operand is the union of the subplans of $P_2$ as a whole, so a UNION or an OPTIONAL inside $P_2$ is not distributed over the left join.
+
+For (a), let $\mu_1$ be returned by $\varphi_1$, a solution of $P_1$ by (a) for $P_1$.
+If some solution $\mu_2$ of $P_2$ over the federation is compatible with $\mu_1$ and $\mu_1 \cup \mu_2$ satisfies $R$, the construction of the lemmas applied to the triple patterns matched by $\mu_1 \cup \mu_2$, with the endpoints of $\alpha$ for those of $P_1$, yields a solution over the LCGs extending $\alpha$, so by (b) for $P_2$ a subplan of $\Phi_2$ returns $\mu_2$, and the left join extends $\mu_1$.
+Every extension that the left join returns is $\mu_1 \cup \mu_2'$ for a solution $\mu_2'$ of $P_2$ by (a) for $P_2$, compatible with $\mu_1$ and satisfying $R$, so a solution of $P$.
+Otherwise, no subplan of $\Phi_2$ returns a compatible solution satisfying $R$, since it would be a solution of $P_2$ by (a), and the left join returns $\mu_1$, which is then a solution of $P$.
+
+For (b), let $\mu$ be a solution of $P$ and $\alpha$ as in (b).
+The restriction $\mu_1$ of $\mu$ to $P_1$ is a solution of $P_1$, so by (b) for $P_1$ a subplan $\varphi_1$ with the assignment $\alpha$ returns $\mu_1$, and it is kept, since the checks of its solution over the LCGs only involve mandatory triple patterns.
+If $\mu = \mu_1 \cup \mu_2$ for a solution $\mu_2$ of $P_2$, the construction of the lemmas applied to the triple patterns that $\mu$ matches yields a solution over the LCGs extending $\alpha$, so by (b) for $P_2$ a subplan of $\Phi_2$ returns $\mu_2$ and sends the triple patterns it matches to endpoints storing their triples, and the left join returns $\mu$.
+If $\mu = \mu_1$ leaves $P_2$ unmatched, no solution of $P_2$ over the federation is compatible with $\mu_1$ and satisfies $R$, so by (a) for $P_2$ no subplan of $\Phi_2$ returns one, and the left join returns $\mu_1 = \mu$.
+In both cases the subplan $\fleftjoin_{R}(\varphi_1, \fmu(\Phi_2))$ has the assignment $\alpha$, returns $\mu$, and sends every triple pattern that $\mu$ matches to an endpoint storing its triple.
+This concludes the proof. \qed
+
+\section{Expressiveness}
+
+A HiBISCuS-type summary $H$ maps each endpoint $e$ to a set $H(e)$ of triples $(a, p, b)$ where $a$ is an authority, $p$ a predicate, and $b$ an authority or the term \texttt{any},
+and describes the KGs $G$ without blank nodes such that $(\alpha(s), p, \alpha(o)) \in H(e)$ for every $(s, p, o) \in G$, with $\alpha(o) = \texttt{any}$ for a literal $o$, and the authority of an IRI without one being a fixed term per scheme, as in FedUP.
+A shape index $SI$ describes the KGs that satisfy (A1) and (A2).
+Both kinds of summaries are over a fixed set $E$ of endpoints, and a summary describes a set of federations, maps from $E$ to KGs: $H$ those mapping each endpoint $e \in E$ to a KG that $H(e)$ describes, and $SI$ those satisfying (A1) and (A2), whose conformance spans the endpoints through references, (A1) quantifying over every endpoint of $E$, so that an endpoint mapped to no shape holds an empty KG.
+A summary is at least as expressive as another when, for every summary of the other kind, it has a summary describing exactly the same federations.
+
+\begin{proposition}[Proposition 2 of the paper]
+Shape indexes are strictly more expressive than HiBISCuS-type summaries.
+\end{proposition}
+
+\begin{proof}
+\emph{Shape indexes are at least as expressive.}
+Let $H$ be a HiBISCuS-type summary.
+For each endpoint $e$ and each authority $a$ occurring as the first component of a triple of $H(e)$, let $s_{e,a} = (t_{e,a}, C_{E,e,a}, \{A_{e,a}\})$ be the closed shape whose target selects the subjects with the authority $a$,
+whose constraint $C_{E,e,a}$ is the regular expression matching the IRIs with the authority $a$,
+and whose single alternative $A_{e,a}$ holds, for each predicate $p$ of a triple $(a, p, b) \in H(e)$, the triple constraint $(p, C_O, \mathit{false})$ whose options are a value constraint admitting the IRIs with the authority $b$ for each $(a, p, b) \in H(e)$ with $b \neq \texttt{any}$, and a value constraint admitting every literal when $(a, p, \texttt{any}) \in H(e)$.
+Let $SI_H$ map each $s_{e,a}$ to $\{e\}$.
+
+Let $G$ be the KG of $e$, without blank nodes.
+Suppose that $H$ describes $G$.
+Every subject $x$ of $G$ has an authority $a = \alpha(x)$ occurring in $H(e)$, so the triples of $x$ are described by $s_{e,a}$ and (A1) holds.
+The entity $x$ satisfies $C_{E,e,a}$, every triple constraint of $A_{e,a}$ since none is required, and the object $o$ of each of its triples $(x, p, o)$ satisfies the triple constraint of $p$, since $(a, p, \alpha(o)) \in H(e)$, so $x$ conforms to $s_{e,a}$ and (A2) holds.
+Conversely, suppose that $G$ satisfies (A1) and (A2) for $SI_H$.
+For each triple $(x, p, o)$ of $G$, (A1) gives a shape $s_{e,a}$ describing it, so $\alpha(x) = a$ since $t_{e,a}$ only selects subjects with the authority $a$, and $A_{e,a}$ has a triple constraint for $p$.
+By (A2), $x$ conforms to $s_{e,a}$, so $o$ satisfies one of its options, that is $\alpha(o) = b$ for some $(a, p, b) \in H(e)$ with $b \neq \texttt{any}$ if $o$ is an IRI, and $(a, p, \texttt{any}) \in H(e)$ if $o$ is a literal.
+In both cases $(\alpha(x), p, \alpha(o)) \in H(e)$, so $H$ describes $G$.
+An endpoint with $H(e) = \emptyset$ has no shape in $SI_H$, so both summaries require its KG to be empty.
+The shapes of $SI_H$ have no references and each is stored in a single endpoint, so conformance to $s_{e,a}$ is evaluated over $G_{e,a} = \mathit{KG}(e)$ alone, and $SI_H$ describes exactly the federations that $H$ describes.
+
+\emph{Strictness.}
+Let $\mathit{ex{:}UserShape}$ be the shape of the running example, restricted to the users with the authority $u$, mapped to an endpoint $e$.
+Let $G_1$ hold two users with the authority $u$, one with a \texttt{foaf:name} and the other with a \texttt{foaf:givenName} and a \texttt{foaf:familyName}, both of type \texttt{ex:User} and with an age of at most 150,
+and $G_2$ a single user with the authority $u$, of type \texttt{ex:User}, with all three names.
+Both have the same set of triples $(\alpha(s), p, \alpha(o))$, so a HiBISCuS-type summary describes $G_1$ if and only if it describes $G_2$.
+$G_1$ conforms to the shape, whereas $G_2$ does not, since its user satisfies no single alternative.
+Hence no HiBISCuS-type summary describes exactly the federations conforming to this shape index.
+More generally, the KGs that a HiBISCuS-type summary describes are closed under union, whereas those conforming to a shape with alternatives are not, as $G_2$ is the union of two KGs conforming to \texttt{ex:UserShape}, each holding one alternative of the same user.
+\end{proof}
+
+\end{document}

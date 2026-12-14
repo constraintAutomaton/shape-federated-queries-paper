@@ -1,3 +1,38 @@
-\subsection{Expressiveness compared to other approaches}\label{sec:expressiveness}
+\subsection{Expressiveness Compared to Other Summaries}\label{sec:expressiveness}
 
-%This is another aspect in which \ac{SGSC} is more expressive than HiBISCuS-type summaries: FedUP uses the term \texttt{"any"} when an object is a literal~\cite{aimonierdavat:hal-04538238}, whereas an \ac{SGSC} can encode substantially more precise object-level conditions.
+A summary describes the federations, maps from endpoints to \acp{KG}, that it admits, and we call a summary more expressive than another when it can describe every set of federations that the other describes, and some that the other cannot.
+We consider \acp{KG} without blank nodes.
+A HiBISCuS-type summary $H$ maps each endpoint $e$ to a set $H(e)$ of triples $(a, p, b)$, where $a$ is the authority of a subject, $p$ a predicate, and $b$ the authority of an \ac{IRI} object or the term \texttt{any} for a literal~\cite{saleem2014hibiscus,aimonierdavat:hal-04538238}.
+Writing $\alpha(o)$ for the authority of an \ac{IRI} $o$, a fixed term per scheme when it has none, and \texttt{any} for a literal $o$,
+$H$ describes the \acp{KG} $G$ of $e$ such that $(\alpha(s), p, \alpha(o)) \in H(e)$ for every $(s, p, o) \in G$.
+
+\begin{proposition}\label{prop:expressiveness}
+Shape indexes are strictly more expressive than HiBISCuS-type summaries.
+\end{proposition}
+
+A shape index can encode every HiBISCuS-type summary with one closed shape per endpoint and authority, whereas a HiBISCuS-type summary cannot tell two users with \texttt{foaf:name} and \texttt{foaf:givenName} respectively from one user with both, which only the first conforms to \texttt{ex:UserShape}, as sketched in \cref{sec:appendix-summaries} and proven in the supplemental material.
+
+\Cref{tab:expressiveness} extends the comparison to the other summaries of \cref{sec:related}.
+Characteristic sets~\cite{montoya2017odyssey}, which a shape encodes with one closed alternative per set, constrain neither the objects nor the \acp{IRI}, while shapes do not count triples or entities, which VoID and characteristic sets provide for cost models.
+
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \caption{What each summary describes about the content of an endpoint, fully ($\bullet$), partially ($\circ$), or not at all (--).
+  Only the shape index describes both the predicates that can occur together on an entity and the values of the objects, and it has a standard serialization.}
+  \label{tab:expressiveness}
+  \setlength{\tabcolsep}{4pt}
+  \begin{tabular}{lccccc}
+    \toprule
+    & VoID & HiBISCuS, FedUP & Char.\ sets & \acp{RDFMT} & Shape index \\
+    \midrule
+    Predicates of the endpoint & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
+    Predicates of a single entity & -- & -- & $\bullet$ & $\circ$ & $\bullet$ \\
+    Values of the objects & -- & -- & -- & $\circ$ & $\bullet$ \\
+    \acp{IRI} of the entities & $\circ$ & $\circ$ & -- & -- & $\bullet$ \\
+    Links between endpoints & $\circ$ & $\bullet$ & $\bullet$ & $\bullet$ & $\bullet$ \\
+    Cardinalities & $\bullet$ & -- & $\bullet$ & -- & $\circ$ \\
+    Standard serialization & $\bullet$ & -- & -- & -- & $\bullet$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}

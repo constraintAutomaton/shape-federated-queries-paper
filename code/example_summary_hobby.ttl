@@ -1,3 +1,4 @@
-ex:HobbyShape
+ex:HobbyRegion
+    a ex:Hobby ;
     foaf:name ex:l2 ;
     ex:category "sport", "game" .

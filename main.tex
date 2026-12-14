@@ -14,6 +14,8 @@
 \usepackage[varvw]{newtxmath}       % selects Times Roman as basic font
 
 \usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
 \usepackage{acro}
 \usepackage{listings}
 \usepackage{algorithm}
@@ -58,11 +60,11 @@
 \begin{document}
 %
 \ifanonymous
-  \title{Shape-Aware Source Selection for Large-Scale SPARQL Federation}
+  \title{Can RDF Data Shapes Replace Federation Summaries? Source Selection with SCOPE}
   \author{Anonymous}
   \institute{Anonymous}
 \else
-  \title{Shape-Aware Source Selection for Large-Scale SPARQL Federation}
+  \title{Can RDF Data Shapes Replace Federation Summaries? Source Selection with SCOPE}
   \author{Bryan-Elliott Tam\orcidID{0000-0003-3467-9755} \and
   Ruben Taelman\orcidID{0000-0001-5118-256X} \and
   Pieter Colpaert\orcidID{0000-0001-6917-2167}}
@@ -87,6 +89,8 @@
 \input{section/related_work}
 \input{section/foundation}
 \input{section/approach}
+\input{section/evaluation}
+\input{section/conclusion}
 \input{section/supplemental_material_statement}
 \input{section/declaration_gen_ai}
 %
@@ -94,4 +98,5 @@
 %
 \bibliographystyle{splncs04}
 \bibliography{refs}
+\input{section/appendix}
 \end{document}

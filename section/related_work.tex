@@ -1,66 +1,15 @@
-\section{Related Works}\label{sec:related}
+\section{Related Work}\label{sec:related}
 
-\subsection{Decentralized Web Querying}
+\paragraph{Federated querying.}
+Unlike link traversal~\cite{hartig2012foundations}, which discovers sources at runtime, federated querying queries a fixed set of SPARQL endpoints~\cite{w3SPARQLFederated,BuilAranda2013}, whose central problem is \emph{source selection}, determining which endpoints can contribute to a query without contacting all of them.
+Source selection either relies on summaries of the endpoints built beforehand, as SPLENDID~\cite{gorlitz2011splendid} does with VoID descriptions~\cite{w3DescribingLinked},
+or sends queries to the endpoints at runtime, as FedX~\cite{schwarte2011fedx} does with an ASK query per triple pattern and endpoint, and most systems combine both, such as ANAPSID~\cite{acosta2011anapsid}, SemaGrow~\cite{charalambidis2015semagrow}, and CostFed~\cite{saleem2018costfed}, whose index records the common prefixes of the subject and object \acp{IRI} of each predicate, close to the stems of extracted shapes.
+FedUP~\cite{aimonierdavat:hal-04538238}, building on the summaries of HiBISCuS~\cite{saleem2014hibiscus}, evaluates the query over its summaries to find the combinations of endpoints that can produce answers, and scales to hundreds of endpoints.
+Odyssey~\cite{montoya2017odyssey} summarizes each member by its characteristic sets, the exact sets of predicates shared by entities,
+and MULDER~\cite{endris2018querying} by \acp{RDFMT}, which gather the properties of the instances of a class with their ranges and their links to other members.
+These summaries are custom constructions, which we compare with RDF data shapes in \cref{sec:expressiveness}.
 
-Multiple efforts have been made to render web information machine-readable and enable automated agents to query it across distributed sources.
-An early example is WebSQL~\cite{Mendelzon1996}, which supports conjunctive queries over hyperlinked web documents, though without a shared data model for interlinking results across independent sources.
-The Semantic Web addresses this through RDF~\cite{w3ConceptsAbstract}, a common graph-based data model that allows data published by independent parties to be meaningfully combined and queried.
-
-One querying paradigm over this distributed graph is \ac{LTQP}~\cite{hartig2012foundations}, in which an engine dynamically discovers relevant data by following RDF links at runtime.
-While flexible, LTQP offers weak performance guarantees because the set of sources consulted is determined only during execution.
-
-\emph{Federated querying} takes a more controlled approach: a fixed set of SPARQL endpoints is queried jointly via the \texttt{SERVICE} clause~\cite{w3SPARQLFederated,BuilAranda2013}, enabling query optimization prior to execution.
-A core challenge in federation is \emph{source selection}: determining which endpoints can contribute results to a given query without contacting all of them.
-Automatic source selection approaches can be divided into two categories.
-The first relies on pre-built summaries of endpoint content.
-SPLENDID~\cite{gorlitz2011splendid}, a pioneer in this direction, exploits VoID dataset descriptions~\cite{w3DescribingLinked} to identify relevant endpoints at planning time.
-The second issues analytic queries directly against endpoints.
-FedX~\cite{schwarte2011fedx}, started this research line using an approach sending ASK queries at runtime to determine which endpoints can contribute to each triple pattern.
-
-Both categories degrade beyond approximately twelve federation members~\cite{dang2023fedshop}.
-FedUP~\cite{aimonierdavat:hal-04538238}, inspired by the summary approach of HiBISCuS~\cite{saleem2014hibiscus}, is currently the only open-source system to address this scale,
-using custom knowledge graph summaries to evaluate candidate query plans before execution.
-Odyssey~\cite{montoya2017odyssey} summarizes each federation member by its
-characteristic sets, which are the exact sets of predicates shared by entities,
-and prunes star-shaped subqueries whose predicates are not contained in any
-characteristic set of a member.
-RDF data shapes can encode characteristic sets exactly, using one closed
-alternative per characteristic set, but typically describe them more
-compactly, as one shape with optional constraints covers several
-characteristic sets.
-However, characteristic sets carry no constraints on objects, and so cannot
-prune plans with unsatisfiable filters.
-Moreover, the set of characteristic sets changes whenever an entity acquires a
-new combination of predicates, whereas a shape-based summary remains valid
-under any update that conforms to the shapes.
-Finally, characteristic sets have no standard serialization and,
-to the best of our knowledge, serve no purpose beyond query optimization,
-unlike RDF data shapes.
-MULDER~\cite{endris2018querying} describes federation members with \acp{RDFMT}.
-An \ac{RDFMT} abstracts the entities of an RDF class in a member by the set of
-properties they use, together with the range of each property and its links to
-\acp{RDFMT} of the same member or of other members, and is used for source
-selection and query decomposition.
-As an \ac{RDFMT} gathers all the properties of the instances of a class, it
-cannot express that some properties never co-occur on the same entity, which
-RDF data shapes express through disjunctions.
-Moreover, an \ac{RDFMT} only describes entities with an explicit
-\texttt{rdf:type}, and constrains objects by the range of their property but
-not by their values, so it cannot prune plans whose filters conflict with the
-values held by a member.
-Like characteristic sets, \acp{RDFMT} are a custom summary, whereas RDF data
-shapes are a standard and reusable description.
-Similarly to \acp{RDFMT}, our summary encodes the links between federation
-members, which enables pruning joins across members.
-The present paper proposes replacing the custom summaries of FedUP with RDF data shapes,
-which have already been used to optimize centralized SPARQL queries~\cite{kashif2021,Munoz2018}.
-
-\subsection{RDF Data Shapes}
-
-RDF data shapes are schema languages for describing the expected structure of RDF graphs.
-Two standardized languages exist: Shape Expressions (ShEx)~\cite{Gayo2018,Boneva2017} and Shapes Constraint Language (SHACL)~\cite{Gayo2018b}.
-Both languages share similar expressiveness for most practical use cases~\cite{Gayo2018c}.
-Tools exist to automatically extract RDF data shapes from existing RDF data~\cite{fernandez2023extracting}.
-
-Their primary application is data validation; they also help describe and communicate data structures, generate data, and drive user interfaces~\cite{Gayo2018a,Gayo2018c}.
-They have also been used for SPARQL query optimization~\cite{Abbas2018,kashif2021}.
+\paragraph{RDF data shapes.}
+\ac{ShEx}~\cite{Gayo2018,Boneva2017} and \ac{SHACL}~\cite{Gayo2018b} are the two standard languages of RDF data shapes, with similar expressiveness for most practical uses~\cite{Gayo2018c}.
+Shapes are written by providers to prescribe their data~\cite{LabraGayo2023} or generated from existing data~\cite{fernandez2022shexer,fernandez2023extracting},
+and they have been used to optimize centralized SPARQL queries~\cite{Abbas2018,kashif2021,Munoz2018} and link traversal queries, where a shape index lets the engine skip documents whose shapes cannot match a query~\cite{tam2025}, but not yet federated source selection, which must relate the shapes of different endpoints.

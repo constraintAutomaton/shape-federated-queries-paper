@@ -1,0 +1,31 @@
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \caption{Outcome of every query.
+  Failed counts out-of-memory errors and engine crashes, Testbed the queries interrupted by an unreachable or failing endpoint.
+  The answers of Comunica to the 4 queries of LargeRDFBench with a LIMIT and no official results serve as reference and are counted in no column.
+  Time (geometric mean over the queries) and requests (total of the medians over the runs) are over the queries all three engines answered correctly.}
+  \label{tab:outcomes}
+  \setlength{\tabcolsep}{3.5pt}
+  \begin{tabular}{llrrrrrrr}
+    \toprule
+    Benchmark & Engine & Correct & Incorrect & Timeout & Failed & Testbed & Time (s) & Requests \\
+    \midrule
+    \multirow{3}{*}{LargeRDFBench} & Comunica & 18 & 1 & 1 & 0 & 0 & 4.75 & 695,792 \\
+     & FedUP & 22 & 1 & 0 & 0 & 1 & 2.05 & 29,575 \\
+     & SCOPE & 22 & 1 & 0 & 0 & 1 & 2.19 & 29,546 \\
+    \midrule
+    \multirow{3}{*}{FedShop original b0} & Comunica & 110 & 0 & 10 & 0 & 0 & 2.06 & 211,035 \\
+     & FedUP & 110 & 0 & 10 & 0 & 0 & 0.35 & 8,305 \\
+     & SCOPE & 110 & 0 & 10 & 0 & 0 & 0.43 & 8,305 \\
+    \midrule
+    \multirow{3}{*}{FedShop original b9} & Comunica & 60 & 0 & 60 & 0 & 0 & 12.71 & 696,119 \\
+     & FedUP & 110 & 0 & 8 & 0 & 2 & 0.71 & 33,793 \\
+     & SCOPE & 109 & 0 & 7 & 0 & 4 & 1.21 & 33,793 \\
+    \midrule
+    \multirow{3}{*}{FedShop specialized b0} & Comunica & 60 & 0 & 60 & 0 & 0 & 2.38 & 16,060 \\
+     & FedUP & 36 & 0 & 80 & 4 & 0 & 0.46 & 11,542 \\
+     & SCOPE & 35 & 0 & 84 & 1 & 0 & 0.82 & 11,542 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

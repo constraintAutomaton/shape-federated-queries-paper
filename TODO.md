@@ -19,6 +19,7 @@
 # Implementation
 - [ ] Filter expressions
 - [ ] Validate that the source selection algorithm is sound
+- [ ] Future work: object authorities for IRI objects that are never subjects (in the index next to `si:Reach`, or as `IRI /regex/` in the shapes), so stage 3 rejects object-to-object joins between disjoint authorities like FedUP; the official shapes only have subject regexes
 - [ ] Extract shapes with sheXer at 100% fit (no frequency threshold) for LargeRDFBench and FedShop, and verify coverage and closedness of the resulting shape index
 
 # Formalization: endpoint summaries
@@ -36,9 +37,12 @@
 
 # Formalization: source selection
 - [ ] Summary as a quotient of the federation built from the shape index (one named graph per endpoint IRI)
-- [ ] Define `sols` over this summary, replacing Algorithm 2 (unsound: per endpoint instead of per entity)
-- [ ] Treat `IRI_i` as one source group per shape (relaxed locality), so star joins across its endpoints are not lost
-- [ ] Rewrite: constants → VALUES over allowed bindings (listed value, identifiers, shape IRIs n_k with the constant in ent(s_k)), checked in stage 1
+- [x] Define `sols` over this summary, replacing Algorithm 2 (unsound: per endpoint instead of per entity) — `def:sols`, one LCG per query subject
+  - [ ] Say explicitly that OPTIONAL/UNION follow FedUP (def:sols covers BGPs only)
+- [x] Treat `IRI_i` as one source group per shape (relaxed locality), so star joins across its endpoints are not lost — union over `E(λ(tp))` per triple pattern
+- [x] Rewrite: constants → variables `x_c`, object-only variables split, filters removed; sound, removed conditions reconciled in stage 3
+  - [ ] Stage 3: check `x_c = c` (identifier constraint, allowed value, or `c ∈ ent(s_k)`) and split-variable equalities; consider checking `x_c = c` as soon as `x_c` is bound (C_E pruning in stage 1)
+- [x] Blank nodes: footnote assumption that blank objects are constrained by a reference
 - [x] Entity IRIs: `C_E` in the shape (Def. 3), `sel(t)` after Def. 2, `ent(s)` = `sel(t)` ∩ I satisfying `C_E`; replaces authorities (no index or vocabulary change)
   - [ ] Experiment: compare source selection with and without `C_E` on queries with constant IRIs (FedShop, LargeRDFBench) against FedUP
   - [ ] Future work: `sel(t)` for class and other data-dependent targets

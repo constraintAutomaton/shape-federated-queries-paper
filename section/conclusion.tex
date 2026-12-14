@@ -1,0 +1,6 @@
+\section{Conclusion}\label{sec:conclusion}
+
+Standard RDF data shapes can replace the custom summaries of large SPARQL federations, as \ac{SCOPE} selects sources soundly from closed shapes and returns the same answers as FedUP on up to 200 endpoints.
+Shapes as coarse as these summaries only cost a slower source selection, shapes by path answer more queries than them but prune less than a summary by path, as a stem cannot exclude the deeper paths it prefixes, and shapes with alternatives and value ranges let \ac{SCOPE} select exactly the sources the answers need on the queries without OPTIONAL.
+Such shapes arise when a federation partitions its data by content, which existing benchmarks do not, so measuring this benefit calls for new benchmarks.
+Future work will let a constraint on \acp{IRI} exclude deeper paths, and we encourage providers to publish closed shapes.

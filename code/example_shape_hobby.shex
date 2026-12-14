@@ -1,0 +1,5 @@
+ex:HobbyShape [hob:~] AND CLOSED {
+  a [ex:Hobby] ;
+  foaf:name xsd:string ;
+  ex:category ["sport" "game"]
+}

@@ -1,0 +1,7 @@
+ex:UserRegion
+    a ex:User ;
+    foaf:name ex:l1 ;
+    foaf:age ex:l3 ;
+    ex:hobby ex:HobbyRegion ;
+    foaf:knows ex:l4,
+        ex:UserRegion .

@@ -1,0 +1,5 @@
+ex:ClubShape [club:~] AND CLOSED {
+  a [ex:Club] ;
+  ex:practices @ex:HobbyShape ;
+  ex:member @ex:UserShape *
+}

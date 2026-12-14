@@ -1,0 +1,22 @@
+\subsection{Benchmarks}\label{sec:benchmarks}
+
+LargeRDFBench~\cite{saleem2018largerdfbench} federates 13 real-world datasets from the life sciences, cross-domain, and media domains, whose vocabularies and authorities differ.
+We run its 14 simple and 10 complex queries, S1 to S14 and C1 to C10, with the cleaned official results of~\cite{tam2026strengthening}, leaving out its large-data queries.
+
+FedShop~\cite{dang2023fedshop} federates an e-commerce dataset generated from the BSBM model, in which producers describe products, vendors describe offers on these products, and rating sites describe reviews of them.
+Its batch $k$ has $10(k+1)$ vendors and as many rating sites, each one source, and we use its first and last batches, with 20 and 200 sources, and its 120 queries, q$t$-$i$ being instance $i$ of template $t$, from q01 to q12.
+Each shop holds its own copy of every product it refers to, named in its own authority and linked by \texttt{owl:sameAs} to the catalogue \ac{IRI}, through which the queries join sources.
+Every vendor uses the same classes and predicates, and so does every rating site, so the shapes of two vendors differ only by their authorities, which FedUP also records.
+
+\paragraph{Specialized shops.}
+As large federations are often partitioned along the content of their members, we derive a version of FedShop in which each shop specializes in the products of some producers.
+We divide the producers into four groups, producer $P$ belonging to group $P \bmod 4$, and split each shop into one source per group, holding its offers or reviews on the products of the group with the entities they refer to, under the path segment \texttt{g$g$/} after the authority of the shop.
+Removing this segment maps the union of the sources exactly onto the original one, so the queries are unchanged and their answers are the original ones once the segment is removed, and we use the 80 sources of batch 0.
+
+\paragraph{Controlled federation.}
+Federations can partition their data in many ways other than by publisher.
+Wikidata serves its scholarly articles from an endpoint of their own, with the same \acp{IRI} as its main endpoint, which clients must then federate~\cite{hanski2025observations}, and the shops of a federation could state which products they sell and in which price range, constraints that they would also validate in continuous integration.
+As no benchmark exercises such constraints, and shapes generated from these benchmarks have a single alternative and no value range, we add a controlled federation of 12 endpoints with hand-written shapes, one per combination of six age groups, from 0--17 to 75--120, and two naming conventions, each holding 100 users.
+In six endpoints, a user has either a \texttt{foaf:name} or a \texttt{foaf:givenName} and a \texttt{foaf:familyName}, which their shapes state with two alternatives, and in the six others every user has the three names.
+Each shape bounds the ages of its endpoint, every user knows one to three users of any endpoint, and each endpoint has its own authority, so a HiBISCuS-type summary describes the 12 endpoints alike up to their authorities.
+Its seven queries ask for combinations of names, age ranges, both, and joins, and include two controls on which the shapes allow no pruning, and the data is generated from the shapes and validated against them.

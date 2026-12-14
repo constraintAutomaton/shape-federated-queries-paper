@@ -1,6 +1,9 @@
-ex:UserShape
+ex:UserRegion
+    a ex:User ;
     foaf:name ex:l1 ;
     foaf:givenName ex:l2 ;
     foaf:familyName ex:l2 ;
     foaf:age ex:l3 ;
-    ex:hobby ex:HobbyShape .
+    ex:hobby ex:HobbyRegion ;
+    foaf:knows ex:l4,
+        ex:UserRegion .

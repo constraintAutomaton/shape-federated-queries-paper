@@ -1,0 +1,22 @@
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \caption{The controlled federation, 12 endpoints with hand-written shapes.
+  Relevant is the number of (pattern, source) pairs that the answers need, CS and ASK the pairs that a selection by characteristic sets and by ASK queries with filters keep, and each engine column gives its pairs / assignments.
+  Time is the ratio of the mean time of SCOPE over that of FedUP over 10 runs, $^{*}$ marking a significant difference (Mann-Whitney U test, Holm-corrected over the 7 queries, $\alpha = 0.05$), and every engine answered every query correctly.}
+  \label{tab:controlled}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{llrrrrrrrrr}
+    \toprule
+    Query & Constructs & Answers & Relevant & CS & ASK & FedUP & SCOPE-1 & SCOPE-12 & SCOPE & Time \\
+    \midrule
+    Q1 & alternatives & 600 & 18 & 18 & 18 & 36 / 12 & 36 / 12 & 18 / 6 & 18 / 6 & 0.65$^{*}$ \\
+    Q2 & values & 341 & 4 & 12 & 4 & 12 / 12 & 12 / 12 & 12 / 12 & 4 / 4 & 0.54$^{*}$ \\
+    Q3 & alternatives, values & 100 & 3 & 18 & 3 & 36 / 12 & 36 / 12 & 18 / 6 & 3 / 1 & 0.26$^{*}$ \\
+    Q4 & values, join & 54 & 6 & 36 & 6 & 36 / 144 & 36 / 144 & 36 / 144 & 6 / 4 & 0.50$^{*}$ \\
+    Q5 & alternatives, join & 907 & 36 & 36 & 36 & 48 / 144 & 48 / 144 & 36 / 72 & 36 / 72 & 0.94$^{*}$ \\
+    Q6 & control, OPTIONAL & 899 & 18 & 24 & 24 & 24 / 12 & 24 / 12 & 24 / 12 & 24 / 12 & 1.05 \\
+    Q7 & control & 1,200 & 12 & 12 & 12 & 12 / 12 & 12 / 12 & 12 / 12 & 12 / 12 & 1.09 \\
+    \bottomrule
+  \end{tabular}
+\end{table}

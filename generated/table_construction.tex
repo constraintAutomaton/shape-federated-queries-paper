@@ -1,0 +1,20 @@
+\begin{table}[t]
+  \centering
+  \scriptsize
+  \caption{Cost of the summaries that the federation builds, summed over the sources.
+  The FedUP summary is built from the data, while the shapes are published by the providers, from which the federation computes the ASK reach, once against the endpoints, and the \acp{LCG}.}
+  \label{tab:construction}
+  \setlength{\tabcolsep}{3pt}
+  \begin{tabular}{lrrrrrrr}
+    \toprule
+    & & \multicolumn{2}{c}{FedUP summary} & \multicolumn{4}{c}{Shape index} \\
+    \cmidrule(lr){3-4} \cmidrule(lr){5-8}
+    Benchmark & Sources & Quads & Build (s) & \acp{LCG} & Regions & ASK reach (s) & \acp{LCG} (s) \\
+    \midrule
+    LargeRDFBench & 13 & 6,307 & 4,959 & 74 & 22 & 751 & 0.6 \\
+    FedShop original b0 & 20 & 580 & 30 & 40 & 20 & 1 & 0.4 \\
+    FedShop original b9 & 200 & 5,800 & 362 & 400 & 200 & 45 & 6.3 \\
+    FedShop specialized b0 & 80 & 2,320 & 37 & 160 & 20 & 4 & 1.5 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
