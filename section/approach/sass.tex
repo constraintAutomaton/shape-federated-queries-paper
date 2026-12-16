@@ -36,7 +36,7 @@ $$
   \end{cases}
 $$
 where $\iota_{C_O}$ is a fresh \ac{IRI}, called the \emph{identifier} of $C_O$ and shared by every triple constraint with the same constraint $C_O$, that stands in the \ac{KG} for the terms satisfying $C_O$, while $C_O$ itself is kept outside the \ac{KG}, in the constraints of the \ac{LCG},
-and $N(c) = \{ r_R \mid c \text{ admits an \ac{IRI} of } \rho_R \}$ is the set of regions that $c$ \emph{can reach}, kept separately for each triple constraint in which $c$ occurs.\footnote{Blank nodes, scoped by their endpoint, are in no region and are represented by the \ac{IRI} of their shape, so we assume that an option admitting blank nodes is a single reference to a shape.}
+and $N(c) = \{ r_R \mid c \text{ admits an \ac{IRI} of } \rho_R \}$ is the set of regions that $c$ \emph{can reach}, kept separately for each triple constraint in which $c$ occurs.\footnote{Blank nodes, scoped by their endpoint, are in no region and are represented by the \ac{IRI} of their shape, so we assume that an option admitting blank nodes is a single reference to a shape, the only one selecting the blank node in its endpoint.}
 For a term $u$ and a shape $s = (t, C_E, \mathit{TC})$, the \ac{LCG} $\pi(u, s) = (S, C)$ consists of the \ac{KG}
 $S = \{ (u, p, o) \mid A \in \mathit{TC},\ \tau = (p, C_O, r) \in A,\ o \in \mathit{obj}(\tau) \}$
 and the constraints $C = \{ u \mapsto s \} \cup \{ \iota_{C_O} \mapsto C_O \mid A \in \mathit{TC},\ \tau = (p, C_O, r) \in A,\ \iota_{C_O} \in \mathit{obj}(\tau) \}$.
@@ -57,7 +57,7 @@ the ASK queries ask, for each endpoint $e_i \in \mathit{IRI}_i$ and each endpoin
 When every answer is negative, $r_R$ is removed from $N(c)$ for every triple constraint of $s_i$ with predicate $p$, while the identifier $\iota_{C_O}$ remains.
 The source selection remains sound, since a removed region only matters for an object of $p$ in $\rho_R$ that is the subject of a triple, which the ASK queries rule out, and a failed ASK query counts as positive, while a shape whose target selects blank nodes keeps every region.
 We call the regions that the ASK queries keep in the sets $N(c)$ the \emph{ASK reach} of the shape index.
-It is computed once and published with the shape index, whose vocabulary~\cite{tam2025} we extend with a property \texttt{si:Reach}, and recomputed or dropped when the data changes.
+This optional refinement of the links of \acp{IRI} is computed once and published with the shape index, whose vocabulary~\cite{tam2025} we extend with a property \texttt{si:Reach}, and recomputed or dropped when the data changes.
 
 In \cref{fig:running-example}, the stems of the three shapes are disjoint, so each shape has a single region, such as \texttt{ex:UserRegion}, the subject of the coarse \ac{LCG} of \texttt{ex:UserShape}, whose identifiers \texttt{ex:l1} to \texttt{ex:l4} stand for \texttt{LITERAL}, \texttt{xsd:string}, \texttt{xsd:integer} of at most 150, and \texttt{IRI}.
 The objects of \texttt{foaf:knows} are \texttt{ex:l4} and the regions it can reach, of which the ASK reach keeps \texttt{ex:UserRegion}, and its two refined \acp{LCG} each keep the names of one alternative and the other triples.
@@ -82,7 +82,7 @@ Let $Q'$ be a rewritten graph pattern, built from basic graph patterns with UNIO
 A triple pattern of $Q'$ is \emph{mandatory} when it is outside the right operand of every OPTIONAL.
 A solution of $Q'$ over $\mathcal{L}$ is a pair $(\mu, \lambda)$ of a solution mapping $\mu$ and a function $\lambda$ assigning to each triple pattern $\mathit{tp}$ that $\mu$ matches an \ac{LCG} $\ell_{\mathit{tp}}$ and an endpoint $e_{\mathit{tp}} \in E(\ell_{\mathit{tp}})$, such that
 (i) $\mu$ is a solution of $Q'$ in which each triple pattern $\mathit{tp}$ that $\mu$ matches is matched in the \ac{KG} of its \ac{LCG}, so that $\mu(\mathit{tp}) \in S_{\ell_{\mathit{tp}}}$, and
-(ii) $\ell_{\mathit{tp}} = \ell_{\mathit{tp}'}$ for all mandatory triple patterns $\mathit{tp}$ and $\mathit{tp}'$ matched by $\mu$ with the same subject and $e_{\mathit{tp}} = e_{\mathit{tp}'}$.
+(ii) $\ell_{\mathit{tp}} = \ell_{\mathit{tp}'}$ for all mandatory triple patterns $\mathit{tp}$ and $\mathit{tp}'$ matched by $\mu$ with the same subject term in $Q$ and $e_{\mathit{tp}} = e_{\mathit{tp}'}$.
 The triple patterns that $\mu$ matches are those of the UNION branches it follows and of the OPTIONAL operands it binds, which it may leave unbound.
 We write $\sols(Q')$ for the set of these solutions.
 \end{definition}
@@ -101,7 +101,7 @@ For instance, \texttt{?x foaf:age ?a FILTER(?a > 200)} binds \texttt{?a} to \tex
 For OPTIONAL, the \acp{LCG} bind an optional part whenever they allow it, while in the data it can be unmatched for some entities, so condition~(ii) and the third stage only constrain mandatory triple patterns, as detailed in \cref{sec:appendix-optional}.
 
 \begin{proposition}[Soundness]\label{prop:soundness}
-Under the assumptions of \cref{sec:summaries} and of the footnote of \cref{def:summary}, with a third stage that removes a solution only when it proves that no terms satisfy it, and an ASK reach computed on the current data of the endpoints, for every solution $\mu$ over the federation of a graph pattern $Q$ built from basic graph patterns with FILTER, UNION, and OPTIONAL, whose predicate variables occur only as predicates,
+Under the assumptions of \cref{sec:summaries} and of the footnote of \cref{def:summary}, with a third stage that removes a solution only when it proves that no terms satisfy it, and an ASK reach computed on the current data of endpoints that answer ASK queries exactly, for every solution $\mu$ over the federation of a graph pattern $Q$ built from basic graph patterns with FILTER, UNION, and OPTIONAL, whose predicate variables occur only as predicates,
 the plan of \ac{SCOPE} contains a subplan $\varphi_\lambda$ that sends each triple pattern $\mathit{tp}$ that $\mu$ matches to an endpoint storing $\mu(\mathit{tp})$.
 \end{proposition}
 

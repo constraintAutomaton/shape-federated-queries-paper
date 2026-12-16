@@ -170,7 +170,7 @@ This concludes the proof. \qed
 A HiBISCuS-type summary $H$ maps each endpoint $e$ to a set $H(e)$ of triples $(a, p, b)$ where $a$ is an authority, $p$ a predicate, and $b$ an authority or the term \texttt{any},
 and describes the KGs $G$ without blank nodes such that $(\alpha(s), p, \alpha(o)) \in H(e)$ for every $(s, p, o) \in G$, with $\alpha(o) = \texttt{any}$ for a literal $o$, and the authority of an IRI without one being a fixed term per scheme, as in FedUP.
 A shape index $SI$ describes the KGs that satisfy (A1) and (A2).
-Both kinds of summaries are over a fixed set $E$ of endpoints, and a summary describes a set of federations, maps from $E$ to KGs: $H$ those mapping each endpoint $e \in E$ to a KG that $H(e)$ describes, and $SI$ those satisfying (A1) and (A2), whose conformance spans the endpoints through references, (A1) quantifying over every endpoint of $E$, so that an endpoint mapped to no shape holds an empty KG.
+Both kinds of summaries are over a fixed set $E$ of endpoints, and a summary describes a set of federations, maps from $E$ to KGs: $H$ those mapping each endpoint $e \in E$ to a KG that $H(e)$ describes, and $SI$ those satisfying (A1) and (A2), whose conformance spans the endpoints through references, (A1) quantifying over every endpoint of $E$, as $E_{SI}$ contains every endpoint of the federation, so that an endpoint mapped to no shape holds an empty KG.
 A summary is at least as expressive as another when, for every summary of the other kind, it has a summary describing exactly the same federations.
 
 \begin{proposition}[Proposition 2 of the paper]

@@ -6,7 +6,7 @@ FedUP, to our knowledge the only open-source source selection designed for feder
 We study whether RDF data shapes, a standard description of RDF data that providers maintain for validation and documentation, can replace these summaries.
 % Object
 We translate a shape index into Linked Constraint Graphs, prove that shapes are strictly more expressive than the summaries of FedUP,
-and present SCOPE, a sound source selection that exploits which predicates can occur together on an entity and which values its objects can take.
+and present SCOPE (Shape-Constrained Pruning of Endpoints), a sound source selection that exploits which predicates can occur together on an entity and which values its objects can take.
 % Findings
 On LargeRDFBench and FedShop, with up to 200 SPARQL endpoints over 13 machines and shapes that describe the sources by their authorities, as FedUP does, it returns the same answers as FedUP on every query both complete, with less preparation, selects fewer sources on two queries, and its source selection makes queries 1.06 to 2.03 times slower, significantly on one of four benchmark versions.
 On a FedShop whose shops are split by producer, shapes by path let it answer 100 of 120 queries against 110 for a FedUP summary as fine as these shapes, which selects 0.88 times its sources.

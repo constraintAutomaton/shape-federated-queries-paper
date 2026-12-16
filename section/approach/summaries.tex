@@ -37,17 +37,17 @@ of the entities that $t$ can select, $\mathit{sel}(t)$ being taken as $\mathcal{
 A \emph{shape index}~\cite{tam2025} maps shapes to the sources that hold the data they describe, $SI = \{ s_1 \mapsto \mathit{IRI}_1, \dots, s_n \mapsto \mathit{IRI}_n \}$, and is \emph{complete} when all its shapes are closed~\cite{tam2025}.
 In a federation, each $\mathit{IRI}_i = SI(s_i)$ includes the \acp{IRI} of the endpoints whose \ac{KG} contains triples of an entity conforming to $s_i$.
 
-Let $\mathit{KG}(e)$ be the \ac{KG} of the endpoint $e$, and $E_{SI} = \bigcup_{s_i \in \mathrm{dom}(SI)} \mathit{IRI}_i$.
+Let $\mathit{KG}(e)$ be the \ac{KG} of the endpoint $e$, and $E_{SI} = \bigcup_{s_i \in \mathrm{dom}(SI)} \mathit{IRI}_i$, which contains every endpoint of the federation.
 Conformance to $s_i$ is evaluated over $G_i = \bigcup_{e \in \mathit{IRI}_i} \mathit{KG}(e)$, and a reference $@s_k$ over $G_k$, since each data provider validates its own data,
 so a closed shape constrains the triples of an entity stored in the endpoints of $\mathit{IRI}_i$, but not the triples about the same entity in other endpoints, which are described by their own shapes.
-A triple $(x, p, o)$ is \emph{described} by $s_i = (t_i, C_{E,i}, \mathit{TC}_i)$ if $x \in t_i(G_i)$ and $(p, C_O, r) \in A$ for some alternative $A \in \mathit{TC}_i$, and we require the shape index to describe every triple of its endpoints,
+A triple $(x, p, o)$ is \emph{described} by $s_i = (t_i, C_{E,i}, \mathit{TC}_i)$ if $x \in t_i(G_i)$ and $(p, C_O, r) \in A$ for some $C_O$, $r$, and alternative $A \in \mathit{TC}_i$, and we require the shape index to describe every triple of its endpoints,
 \begin{equation}\label{eq:coverage}
   \forall e \in E_{SI},\ \forall (x, p, o) \in \mathit{KG}(e),\ \exists s_i \in \mathrm{dom}(SI) :
   e \in \mathit{IRI}_i \land (x, p, o) \text{ is described by } s_i.
 \end{equation}
 \Cref{def:shape} thus defines closed shapes, which list every predicate of their entities,\footnote{It accepts every triple accepted by a constraint with the same predicate, which over-approximates \ac{ShEx}, where the triples of a predicate are partitioned among its constraints.} and we only consider those, as open shapes accept any predicate and satisfy \cref{eq:coverage} trivially while describing little about the data.
-Published shapes rarely declare closure today, 3 of the 452 Wikidata EntitySchemas and 0.3\% of the node shapes of a corpus of \ac{SHACL} projects~\cite{lieber2020statistics}, and we encourage providers to close them, as a closed shape also rejects unexpected predicates when validating the data and documents completely what an endpoint holds,
-while an open shape can be closed soundly with an optional triple constraint admitting any \ac{IRI} or literal for every other predicate of its endpoints.
+Published shapes rarely declare closure today, 3 of the 452 Wikidata EntitySchemas and 0.3\% of the node shapes of a corpus of \ac{SHACL} projects~\cite{lieber2020statistics}, and we encourage providers to close them, as a closed shape also rejects unexpected predicates when validating the data,
+while an open shape can be closed soundly with an optional triple constraint admitting any \ac{IRI} or literal for every other predicate of its endpoints, whose objects are not blank nodes.
 We assume that the data conforms to the shapes, every entity selected by $t_i$ over $G_i$ conforming to $s_i$, as when a data provider validates its data against its shape index, and that an object conforming to $s_k$ by a reference is selected by $t_k$ over $G_k$.
 
 \begin{figure}[t]

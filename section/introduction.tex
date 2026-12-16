@@ -17,7 +17,7 @@ If source selection could rely on shapes, a federation could reuse descriptions 
 In this paper, we propose \emph{Shape-Guided Federation}, which replaces the custom summaries of FedUP with the RDF data shapes of the federation members, mapped to their endpoints by a shape index~\cite{tam2025}.
 Our contributions are the following.
 \begin{itemize}
-  \item We translate a shape index into \acp{LCG}, \acp{KG} paired with the constraints of the shapes and linked like the data they describe, and prove that shape indexes are strictly more expressive than HiBISCuS-type summaries, as they also describe which predicates occur together on an entity and which values its objects take.
+  \item We translate a shape index into \acp{LCG}, \acp{KG} paired with the constraints of the shapes and linked like the data they describe, and prove that shape indexes are strictly more expressive than HiBISCuS-type summaries, as they also describe which predicates occur together on an entity, besides the values its objects take.
   \item We present \emph{\ac{SCOPE}}, which extends the source selection of FedUP with two stages exploiting this expressiveness, and prove that it is sound, never discarding a source needed for an answer.
   \item We evaluate \ac{SCOPE} against FedUP and Comunica on LargeRDFBench and on FedShop, with every source served by its own SPARQL endpoint, up to 200 endpoints distributed over 13 machines,
   and on a controlled federation whose hand-written shapes have alternatives and value ranges.

@@ -15,7 +15,7 @@ Removing this segment maps the union of the sources exactly onto the original on
 
 \paragraph{Controlled federation.}
 Federations can partition their data in many ways other than by publisher.
-Wikidata serves its scholarly articles from an endpoint of their own, with the same \acp{IRI} as its main endpoint, which clients must then federate~\cite{hanski2025observations}, and the shops of a federation could state which products they sell and in which price range, constraints that they would also validate in continuous integration.
+Wikidata serves its scholarly articles from an endpoint of their own, with the same \acp{IRI} as its main endpoint, which clients must then federate~\cite{hanski2025observations}, and the shops of a federation could state which products they sell and in which price range.
 As no benchmark exercises such constraints, and shapes generated from these benchmarks have a single alternative and no value range, we add a controlled federation of 12 endpoints with hand-written shapes, one per combination of six age groups, from 0--17 to 75--120, and two naming conventions, each holding 100 users.
 In six endpoints, a user has either a \texttt{foaf:name} or a \texttt{foaf:givenName} and a \texttt{foaf:familyName}, which their shapes state with two alternatives, and in the six others every user has the three names.
 Each shape bounds the ages of its endpoint, every user knows one to three users of any endpoint, and each endpoint has its own authority, so a HiBISCuS-type summary describes the 12 endpoints alike up to their authorities.
