@@ -197,7 +197,7 @@ An endpoint with $H(e) = \emptyset$ has no shape in $SI_H$, so both summaries re
 The shapes of $SI_H$ have no references and each is stored in a single endpoint, so conformance to $s_{e,a}$ is evaluated over $G_{e,a} = \mathit{KG}(e)$ alone, and $SI_H$ describes exactly the federations that $H$ describes.
 
 \emph{Strictness.}
-Let $\mathit{ex{:}UserShape}$ be the shape of the running example, restricted to the users with the authority $u$, mapped to an endpoint $e$.
+Let $\mathit{ex{:}UserShape}$ be the shape of the running example, restricted to the users with the authority $u$ and mapped to an endpoint $e$ together with $\mathit{ex{:}HobbyShape}$.
 Let $G_1$ hold two users with the authority $u$, one with a \texttt{foaf:name} and the other with a \texttt{foaf:givenName} and a \texttt{foaf:familyName}, both of type \texttt{ex:User} and with an age of at most 150,
 and $G_2$ a single user with the authority $u$, of type \texttt{ex:User}, with all three names and an age of at most 150.
 Both have the same set of triples $(\alpha(s), p, \alpha(o))$, so a HiBISCuS-type summary describes $G_1$ if and only if it describes $G_2$.

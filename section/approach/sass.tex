@@ -1,8 +1,8 @@
 \subsection{Shape-Constrained Pruning of Endpoints}\label{sec:sass}
 
 \Cref{fig:running-example} presents the shapes of a running example and their \acp{LCG}, for a federation of two endpoints, $e_1$ storing the users and $e_2$ the hobbies and clubs.
-Each shape is translated into an \ac{LCG}, a small \ac{KG} paired with constraints, whose subject is a fresh \ac{IRI} standing for the \emph{region} of its entities, the \acp{IRI} it can select, and whose triples are those of its triple constraints.
-A reference to another shape becomes the region of that shape, which is the subject of the \ac{LCG} of that shape, so that the \acp{LCG} are connected like the data they describe.
+Each shape is translated into one \ac{LCG}, a small \ac{KG} paired with constraints, per \emph{region} of its entities, whose subject is a fresh \ac{IRI} standing for it, the \acp{IRI} it can select, and whose triples are those of its triple constraints.
+A reference to another shape becomes the regions of that shape, the subjects of its \acp{LCG}, so that the \acp{LCG} are connected like the data they describe.
 An allowed value is kept as it is, and any other constraint becomes a fresh \ac{IRI}, such as \texttt{ex:l1}, standing for the terms satisfying it.
 A shape with several alternatives becomes a single \ac{LCG} holding the triples of all its alternatives in the \emph{coarse} \acp{LCG}, and one \ac{LCG} per alternative in the \emph{refined} \acp{LCG}.
 Since no alternative forbids the triples of another, each triple of the coarse \ac{LCG} can occur in the data, and only which triples occur together is lost.\footnote{\Cref{def:shape} has no negation. Other coarse \acp{LCG} are possible, as long as the \ac{LCG} of a set of alternatives accepts every triple accepted by those of its subsets.}
@@ -20,7 +20,7 @@ A shape $s$ has the regions $\mathit{reg}(s) = \{ r_R \mid s \in R \text{ and } 
 \end{definition}
 
 The emptiness of a region is decidable when each $\mathit{ent}(s)$ is a regular language,
-and with authorities and \ac{IRI} stems, constraints $C_E$ requiring a fixed prefix, as in our implementation, the shapes of an \ac{IRI} are determined by the longest stem that prefixes it, so there are at most as many non-empty regions as distinct stems, and not $2^{|\mathrm{dom}(SI)|}$.
+and with targets and constraints $C_E$ by authorities and \ac{IRI} stems, fixed prefixes, as in our implementation, the shapes of an \ac{IRI} are determined by the longest stem that prefixes it, so there are at most as many non-empty regions as distinct stems, and not $2^{|\mathrm{dom}(SI)|}$.
 
 \begin{definition}[\aclp{LCG} of a shape index]\label{def:summary}
 Let $SI$ be a shape index.
