@@ -46,7 +46,7 @@ A triple $(x, p, o)$ is \emph{described} by $s_i = (t_i, C_{E,i}, \mathit{TC}_i)
   e \in \mathit{IRI}_i \land (x, p, o) \text{ is described by } s_i.
 \end{equation}
 \Cref{def:shape} thus defines closed shapes, which list every predicate of their entities,\footnote{It accepts every triple accepted by a constraint with the same predicate, which over-approximates \ac{ShEx}, where the triples of a predicate are partitioned among its constraints.} and we only consider those, as open shapes accept any predicate and satisfy \cref{eq:coverage} trivially while describing little about the data.
-Published shapes rarely declare closure today, 3 of the 452 Wikidata EntitySchemas and 0.3\% of the node shapes of a corpus of \ac{SHACL} projects~\cite{lieber2020statistics}, and we encourage providers to close them, as a closed shape also rejects unexpected predicates when validating the data,
+Published shapes rarely declare closure today, by our count 3 of the 452 Wikidata EntitySchemas and 0.3\% of the node shapes of a corpus of \ac{SHACL} projects~\cite{lieber2020statistics}, and we encourage providers to close them, as a closed shape also rejects unexpected predicates when validating the data,
 while an open shape can be closed soundly with an optional triple constraint admitting any \ac{IRI} or literal for every other predicate of its endpoints, whose objects are not blank nodes.
 We assume that the data conforms to the shapes, every entity selected by $t_i$ over $G_i$ conforming to $s_i$, as when a data provider validates its data against its shape index, and that an object conforming to $s_k$ by a reference is selected by $t_k$ over $G_k$.
 

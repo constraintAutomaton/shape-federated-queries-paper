@@ -45,7 +45,7 @@ A UNION is planned branch by branch, a filter is kept above its operand, except 
 
 Mapping each term of $\mu$ to its region, the \ac{IRI} of its shape for a blank node, an identifier, or an allowed value,
 and each triple pattern that $\mu$ matches to an endpoint storing its triple and to the \ac{LCG} of the shape and alternative describing it there,
-yields a solution in $S_1$, $S_2$, and $S_3$,
+yields a solution in $M_1$, $M_2$, and $M_3$,
 since regions and links preserve the joins of the data, conformance to closed shapes holds per endpoint as condition~(ii) requires, and the terms of $\mu$ lie in the ranges of the third stage.
 With OPTIONAL, this solution may bind optional parts that $\mu$ leaves unmatched, but conditions~(ii) and the third stage only constrain mandatory triple patterns and single matches of triple patterns, so that it is kept, and the left join of its subplan still yields $\mu$.
 For nested patterns, an induction on their structure shows both that some subplan returns $\mu$ and that every subplan returns only solutions of the query, so that no left join keeps a solution unextended when the federation extends it.

@@ -36,7 +36,7 @@ $$
   \end{cases}
 $$
 where $\iota_{C_O}$ is a fresh \ac{IRI}, called the \emph{identifier} of $C_O$ and shared by every triple constraint with the same constraint $C_O$, that stands in the \ac{KG} for the terms satisfying $C_O$, while $C_O$ itself is kept outside the \ac{KG}, in the constraints of the \ac{LCG},
-and $N(c) = \{ r_R \mid c \text{ admits an \ac{IRI} of } \rho_R \}$ is the set of regions that $c$ \emph{can reach}, kept separately for each triple constraint in which $c$ occurs.\footnote{Blank nodes, scoped by their endpoint, are in no region and are represented by the \ac{IRI} of their shape, so we assume that an option admitting blank nodes is a single reference to a shape, the only one selecting the blank node in its endpoint.}
+and $N(c) = \{ r_R \mid c \text{ admits an \ac{IRI} of } \rho_R \}$ is the set of regions that $c$ \emph{can reach}, kept separately for each triple constraint in which $c$ occurs, as is thus $\mathit{obj}(c)$.\footnote{Blank nodes, scoped by their endpoint, are in no region and are represented by the \ac{IRI} of their shape, so we assume that an option admitting blank nodes is a single reference to a shape, the only one selecting the blank node in its endpoint.}
 For a term $u$ and a shape $s = (t, C_E, \mathit{TC})$, the \ac{LCG} $\pi(u, s) = (S, C)$ consists of the \ac{KG}
 $S = \{ (u, p, o) \mid A \in \mathit{TC},\ \tau = (p, C_O, r) \in A,\ o \in \mathit{obj}(\tau) \}$
 and the constraints $C = \{ u \mapsto s \} \cup \{ \iota_{C_O} \mapsto C_O \mid A \in \mathit{TC},\ \tau = (p, C_O, r) \in A,\ \iota_{C_O} \in \mathit{obj}(\tau) \}$.
@@ -74,28 +74,28 @@ as equal objects can be represented by different identifiers, such as those of \
 The rewriting only removes conditions, so it discards no source contributing to a solution of $Q$,
 and the removed conditions, $x_c = c$, the equalities between the fresh variables of a same variable, and the filters, are restored in the third stage.
 
-Let $\mathcal{L} = \bigcup_{e \in E_{SI}} \Psi(SI)(e)$ be the set of \acp{LCG} of $SI$, where we write $S_\ell$ for the \ac{KG} of an \ac{LCG} $\ell$,
+Let $\Lambda = \bigcup_{e \in E_{SI}} \Psi(SI)(e)$ be the set of \acp{LCG} of $SI$, where we write $S_\ell$ for the \ac{KG} of an \ac{LCG} $\ell$,
 and $E(\ell) = \{ e \in E_{SI} \mid \ell \in \Psi(SI)(e) \}$ for the endpoints storing the entities that $\ell$ describes.
 
 \begin{definition}[Solutions over \acp{LCG}]\label{def:sols}
 Let $Q'$ be a rewritten graph pattern, built from basic graph patterns with UNION and OPTIONAL, as the rewriting removes the filters.
 A triple pattern of $Q'$ is \emph{mandatory} when it is outside the right operand of every OPTIONAL.
-A solution of $Q'$ over $\mathcal{L}$ is a pair $(\mu, \lambda)$ of a solution mapping $\mu$ and a function $\lambda$ assigning to each triple pattern $\mathit{tp}$ that $\mu$ matches an \ac{LCG} $\ell_{\mathit{tp}}$ and an endpoint $e_{\mathit{tp}} \in E(\ell_{\mathit{tp}})$, such that
+A solution of $Q'$ over $\Lambda$ is a pair $(\mu, \lambda)$ of a solution mapping $\mu$ and a function $\lambda$ assigning to each triple pattern $\mathit{tp}$ that $\mu$ matches an \ac{LCG} $\ell_{\mathit{tp}}$ and an endpoint $e_{\mathit{tp}} \in E(\ell_{\mathit{tp}})$, such that
 (i) $\mu$ is a solution of $Q'$ in which each triple pattern $\mathit{tp}$ that $\mu$ matches is matched in the \ac{KG} of its \ac{LCG}, so that $\mu(\mathit{tp}) \in S_{\ell_{\mathit{tp}}}$, and
-(ii) $\ell_{\mathit{tp}} = \ell_{\mathit{tp}'}$ for all mandatory triple patterns $\mathit{tp}$ and $\mathit{tp}'$ matched by $\mu$ with the same subject term in $Q$ and $e_{\mathit{tp}} = e_{\mathit{tp}'}$.
+(ii) $\ell_{\mathit{tp}} = \ell_{\mathit{tp}'}$ for all mandatory triple patterns $\mathit{tp}$ and $\mathit{tp}'$ matched by $\mu$ with the same subject term in $Q'$ and $e_{\mathit{tp}} = e_{\mathit{tp}'}$.
 The triple patterns that $\mu$ matches are those of the UNION branches it follows and of the OPTIONAL operands it binds, which it may leave unbound.
 We write $\sols(Q')$ for the set of these solutions.
 \end{definition}
 
 Condition~(ii) chooses a single \ac{LCG} per subject of the query and per endpoint, since the triples of an entity stored in an endpoint conform to a single alternative of a shape of this endpoint, while other endpoints can store further triples about it.
-Each solution $(\mu, \lambda)$ yields the join $\varphi_\lambda$ of the requests $\freq_{\mathit{tp}}^{e_{\mathit{tp}}}$ of the triple patterns of $Q$ whose rewritings $\mu$ matches, and the first stage returns the union $\fmu(\Phi)$ of the joins of the solutions $S_1$ of $Q'$ over the coarse \acp{LCG}.
+Each solution $(\mu, \lambda)$ yields the join $\varphi_\lambda$ of the requests $\freq_{\mathit{tp}}^{e_{\mathit{tp}}}$ of the triple patterns of $Q$ whose rewritings $\mu$ matches, and the first stage returns the union $\fmu(\Phi)$ of the joins of the solutions $M_1$ of $Q'$ over the coarse \acp{LCG}.
 
-The second stage evaluates $Q'$ again, with each coarse \ac{LCG} used by a solution of $S_1$ replaced by the refined \acp{LCG} of its shape, and keeps the joins of the solutions $S_2$.
+The second stage evaluates $Q'$ again, with each coarse \ac{LCG} used by a solution of $M_1$ replaced by the refined \acp{LCG} of its shape, and keeps the joins of the solutions $M_2$.
 For instance, \texttt{?x foaf:name ?n . ?x foaf:givenName ?g} has a solution over the coarse \ac{LCG} of \texttt{ex:UserShape} but none over its refined \acp{LCG}, so the join sending it to $e_1$ is removed.
 
-In the third stage, each variable $v$ of a solution $(\mu, \lambda) \in S_2$ stands for an unknown term $z_v$ of the data ranging over the terms that $\mu(v)$ represents,
+In the third stage, each variable $v$ of a solution $(\mu, \lambda) \in M_2$ stands for an unknown term $z_v$ of the data ranging over the terms that $\mu(v)$ represents,
 the terms satisfying $C_O$ for an identifier mapped to $C_O$, the value itself for an allowed value, the \acp{IRI} of $\rho_R$ for a region $r_R$, and the blank nodes selected by $s_k$ for $n_k$.
-The solution is removed only when a constraint checker proves that no such terms satisfy the conditions removed by the rewriting, and the plan of \ac{SCOPE} is the union of the joins of the kept solutions $S_3$.
+The solution is removed only when a constraint checker proves that no such terms satisfy the conditions removed by the rewriting, and the plan of \ac{SCOPE} is the union of the joins of the kept solutions $M_3$.
 The checker decides the kinds of the terms, their datatypes, numeric intervals, allowed values, string prefixes, and regular expressions, follows the three-valued logic of SPARQL filters, in which an error never satisfies a filter, and keeps the solution whenever it cannot decide, as for other functions.
 For instance, \texttt{?x foaf:age ?a FILTER(?a > 200)} binds \texttt{?a} to \texttt{ex:l3}, an integer of at most 150, so the join sending it to $e_1$ is removed.
 For OPTIONAL, the \acp{LCG} bind an optional part whenever they allow it, while in the data it can be unmatched for some entities, so condition~(ii) and the third stage only constrain mandatory triple patterns, as detailed in \cref{sec:appendix-optional}.

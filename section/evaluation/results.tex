@@ -14,7 +14,7 @@ On FedShop, both engines select the same sources for every query, as the shapes 
 
 \paragraph{Shapes by Path Answer More Queries Than FedUP, but Prune Less Than a Summary by Path.}
 On specialized FedShop with the path profile, \ac{SCOPE} answers 100 of the 120 queries correctly, against 36 for FedUP and 61 for Comunica, and takes 0.14 times the time of Comunica on the 60 queries both answer (95\% CI 0.06 to 0.34, $p = 0.22$).
-It selects fewer pairs than FedUP on 58 of the 88 queries whose selection FedUP completes, with 1.8 times fewer pairs and 151 times fewer assignments in geometric mean.
+It selects fewer pairs than FedUP on 58 of the 88 queries whose selection FedUP completes and never more, with 1.8 times fewer pairs and 151 times fewer assignments in geometric mean.
 FedUP with a summary by path answers 110 queries and selects fewer pairs on 60 queries and never more, 0.88 times the pairs and 0.33 times the assignments of \ac{SCOPE}, which is thus 1.40 times slower on the 100 queries both answer (95\% CI 1.14 to 1.73, $p = 0.30$).
 Every source of a shop repeats the description of the shop, whose stem is thus the authority, a prefix of the \acp{IRI} of every group, which the summary tells apart, so that \ac{SCOPE} has 64 assignments instead of 1 on q02, overloading the endpoints.
 
@@ -39,7 +39,7 @@ The ASK reach thus makes \ac{SCOPE} significantly faster on the 20 queries both 
 
 \paragraph{The Source Selection of \ac{SCOPE} Is Not Negligible.}
 It takes 138 and 617\,ms against 54 and 194\,ms for FedUP in geometric mean on the 20 and 200 sources of FedShop, so \ac{SCOPE} is 1.06 to 2.03 times slower than FedUP in \cref{tab:significance}, significantly on FS-O0 only.
-Without the selection, \ac{SCOPE} takes 0.93 and 0.94 times the time of FedUP on the original FedShop, significantly on FS-O0, with the same plans and requests, a constant offset of about 11\,ms per query on both batches in where the engines end the selection.
+Without the selection, \ac{SCOPE} takes 0.93 and 0.94 times the time of FedUP on the original FedShop, significantly on FS-O0, with the same plans and requests, a constant offset of about 11\,ms per query on both batches at the boundary of the selection.
 With the plan of FedX, the ratio is 0.94 on LargeRDFBench (95\% CI 0.71 to 1.12, $p = 0.20$).
 \textbf{H3} is therefore rejected for our implementation.
 
