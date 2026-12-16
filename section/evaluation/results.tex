@@ -4,7 +4,7 @@
 
 \paragraph{\ac{SCOPE} Returns the Same Answers as FedUP.}
 In \cref{tab:outcomes}, \ac{SCOPE} returns no incorrect answer on FedShop, and its only incorrect answer on LargeRDFBench, to C7, is shared by every engine, as QLever collapses the \texttt{xsd:float} and \texttt{xsd:double} values of a coordinate into a single decimal~\cite{tam2026strengthening}.
-Every query that \ac{SCOPE} and FedUP both complete has the same outcome and number of answers with both engines, and the McNemar tests find no difference in their numbers of correct answers, which differ only by testbed failures and by one query that only one of them completes within the timeout.
+Every query that \ac{SCOPE} and FedUP both complete has the same outcome and number of answers with both engines, and the McNemar tests find no difference in their numbers of correct answers, which differ only by queries that one of them does not complete, through a timeout, a crash, or the testbed.
 On q04-5, both skip a source that FedShop lists as relevant to a pattern but whose matches join with no other source, and these results support \textbf{H1}.
 On specialized FedShop, FedUP and \ac{SCOPE} time out on 26 queries that Comunica answers, as the four sources of a shop share its authority, which multiplies the assignments up to 1,048,576.
 

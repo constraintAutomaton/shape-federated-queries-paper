@@ -7,7 +7,7 @@ A triple pattern is a tuple $(s, p, o) \in \mathcal{I}\mathcal{B}\mathcal{V} \ti
 
 A federation is a finite set $F$ of members, each providing access to an RDF \ac{KG}, and we write plans in the following subset of FedQPL~\cite{cheng2020fedqpl}, a formal query plan language for federated querying,
 $\varphi ::= \freq_{\mathrm{tp}}^{f} \mid \fmu(\Phi) \mid \fmj(\Phi) \mid \ffilter_{\theta}(\varphi) \mid \fleftjoin_{\theta}(\varphi_1, \varphi_2)$.
-Here, $\mathrm{tp}$ is a triple pattern, $\Phi$ is a finite set of FedQPL expressions, $f$ is a federation member, and $R$ is a SPARQL filter condition.
+Here, $\mathrm{tp}$ is a triple pattern, $\Phi$ is a finite set of FedQPL expressions, $f$ is a federation member, and $\theta$ is a SPARQL filter condition.
 $\freq_{\mathrm{tp}}^{f}$ requests the answers to $\mathrm{tp}$ from $f$, $\fmu(\Phi)$ and $\fmj(\Phi)$ denote the union and the join of the subplans in $\Phi$,
 $\ffilter_{\theta}(\varphi)$ filters the solutions of $\varphi$ by $\theta$, and $\fleftjoin_{\theta}(\varphi_1, \varphi_2)$ denotes the left outer join with condition $\theta$, as for OPTIONAL in SPARQL.
 

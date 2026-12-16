@@ -199,7 +199,7 @@ The shapes of $SI_H$ have no references and each is stored in a single endpoint,
 \emph{Strictness.}
 Let $\mathit{ex{:}UserShape}$ be the shape of the running example, restricted to the users with the authority $u$, mapped to an endpoint $e$.
 Let $G_1$ hold two users with the authority $u$, one with a \texttt{foaf:name} and the other with a \texttt{foaf:givenName} and a \texttt{foaf:familyName}, both of type \texttt{ex:User} and with an age of at most 150,
-and $G_2$ a single user with the authority $u$, of type \texttt{ex:User}, with all three names.
+and $G_2$ a single user with the authority $u$, of type \texttt{ex:User}, with all three names and an age of at most 150.
 Both have the same set of triples $(\alpha(s), p, \alpha(o))$, so a HiBISCuS-type summary describes $G_1$ if and only if it describes $G_2$.
 $G_1$ conforms to the shape, whereas $G_2$ does not, since its user satisfies no single alternative.
 Hence no HiBISCuS-type summary describes exactly the federations conforming to this shape index.

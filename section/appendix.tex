@@ -39,7 +39,7 @@ Condition~(ii) is therefore restricted to mandatory triple patterns, and so is t
 The condition $z_{x_c} = c$ is checked for each triple pattern containing $x_c$ separately, since it only restricts the match of this triple pattern, which an unmatched optional part leaves out.
 An equality between fresh variables and a filter are only checked when their variables are bound by mandatory triple patterns in the scope of the filter, and a filter of an OPTIONAL operand is never checked.
 The plan follows the structure of the query.
-A UNION is planned branch by branch, a filter is kept above its operand, except the filter of an OPTIONAL operand, which becomes the condition $R$ of its left join, and an OPTIONAL whose operands are $P_1$ and $P_2$ yields, for each assignment of endpoints to the mandatory triple patterns of $P_1$, the subplan $\fleftjoin_{R}(\varphi_1, \fmu(\Phi_2))$, where $\varphi_1$ sends $P_1$ to these endpoints and $\Phi_2$ holds the subplans of $P_2$ of the solutions that extend this assignment.
+A UNION is planned branch by branch, a filter is kept above its operand, except the filter of an OPTIONAL operand, which becomes the condition $\theta$ of its left join, and an OPTIONAL whose operands are $P_1$ and $P_2$ yields, for each assignment of endpoints to the mandatory triple patterns of $P_1$, the subplan $\fleftjoin_{\theta}(\varphi_1, \fmu(\Phi_2))$, where $\varphi_1$ sends $P_1$ to these endpoints and $\Phi_2$ holds the subplans of $P_2$ of the solutions that extend this assignment.
 
 \section{Proof Sketch of \Cref{prop:soundness}}\label{sec:appendix-soundness}
 

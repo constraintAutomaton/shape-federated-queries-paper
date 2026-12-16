@@ -24,7 +24,7 @@ A shape is a tuple $s = (t, C_E, \mathit{TC})$, where
 $t$ is a target as defined in \cref{def:target},
 $C_E$ is a constraint on the entities themselves, such as a regular expression on their \acp{IRI}, and
 $\mathit{TC} = \{A_1, \dots, A_k\}$ is a set of alternatives, each alternative $A_j$ being a set of triple constraints for $t$ as defined in \cref{def:triple-constraint}.
-Given a \ac{KG} $G$, a term $o$ satisfies $C_O$ if it satisfies one of the value constraints of $C_O$, or conforms to $s'$ for one of its references $@s'$.\footnote{Shapes can refer to each other cyclically, for instance a shape for persons whose \texttt{foaf:knows} objects are persons.}
+Given a \ac{KG} $G$, a term $o$ satisfies $C_O$ if it satisfies one of the value constraints of $C_O$, or conforms to $s'$ for one of its references $@s'$.\footnote{Shapes can refer to each other cyclically, for instance a shape for persons whose \texttt{foaf:knows} objects are persons, and conformance is then the greatest fixpoint, as in \ac{ShEx}.}
 An entity $x \in t(G)$ satisfies a triple constraint $(p, C_O, r)$ if $r = \mathit{false}$ or $G$ contains a triple $(x, p, o)$ whose object satisfies $C_O$.
 The entity $x$ conforms to $s$ if it satisfies $C_E$ and, for some alternative $A_j \in \mathit{TC}$, it satisfies every triple constraint of $A_j$
 and the object $o$ of every triple $(x, p, o) \in G$ satisfies $C_O$ for some $(p, C_O, r) \in A_j$.
