@@ -16,7 +16,7 @@ ASK {
 
 \begin{proof}[sketch]
 Given $H$, the shape index $SI_H$ maps to $\{e\}$, for each endpoint $e$ and authority $a$ of a subject in $H(e)$, a closed shape whose entities are the \acp{IRI} with the authority $a$ and whose single alternative holds an optional triple constraint for each predicate $p$ of a triple $(a, p, b) \in H(e)$, admitting the \acp{IRI} with the authority $b$ of each such triple, and every literal when $b = \texttt{any}$.
-A \ac{KG} then satisfies \cref{eq:coverage} and conforms to $SI_H$ if and only if $H$ describes it, as detailed in the supplemental material.
+A \ac{KG} then satisfies \cref{eq:coverage} and conforms to $SI_H$ if and only if $H$ describes it.
 Conversely, consider a \ac{KG} $G_1$ with two users of type \texttt{ex:User}, one with a \texttt{foaf:name} and the other with a \texttt{foaf:givenName} and a \texttt{foaf:familyName}, and a \ac{KG} $G_2$ with a single user of type \texttt{ex:User} with all these triples, all users having the same authority.
 $G_1$ and $G_2$ have the same HiBISCuS-type summary, but only $G_1$ conforms to \texttt{ex:UserShape} of \cref{fig:running-example}, so no HiBISCuS-type summary describes exactly the \acp{KG} conforming to this shape.
 \end{proof}
@@ -35,7 +35,7 @@ The shapes are not counted, as providers maintain them for other purposes, such 
 A query with OPTIONAL needs more care, since a solution over the \acp{LCG} can bind an optional part that the data leaves unmatched for some entities.
 Pruning such a solution because of its optional part would remove its subplan, and with it the answers in which the optional part is unmatched.
 For instance, the query \texttt{?x a ex:User OPTIONAL \{ ?x foaf:age ?a FILTER(?a > 200) \}} has an answer for every user, which requires $e_1$ although no age above 200 satisfies the constraint of \texttt{ex:l3}.
-Condition~(ii) is therefore restricted to mandatory triple patterns, and so is the third stage.
+Condition~(ii) of \cref{def:sols} is therefore restricted to mandatory triple patterns, and so is the third stage.
 The condition $z_{x_c} = c$ is checked for each triple pattern containing $x_c$ separately, since it only restricts the match of this triple pattern, which an unmatched optional part leaves out.
 An equality between fresh variables and a filter are only checked when their variables are bound by mandatory triple patterns in the scope of the filter, and a filter of an OPTIONAL operand is never checked.
 The plan follows the structure of the query.
@@ -47,5 +47,5 @@ Mapping each term of $\mu$ to its region, the \ac{IRI} of its shape for a blank 
 and each triple pattern that $\mu$ matches to an endpoint storing its triple and to the \ac{LCG} of the shape and alternative describing it there,
 yields a solution in $M_1$, $M_2$, and $M_3$,
 since regions and links preserve the joins of the data, conformance to closed shapes holds per endpoint as condition~(ii) requires, and the terms of $\mu$ lie in the ranges of the third stage.
-With OPTIONAL, this solution may bind optional parts that $\mu$ leaves unmatched, but conditions~(ii) and the third stage only constrain mandatory triple patterns and single matches of triple patterns, so that it is kept, and the left join of its subplan still yields $\mu$.
+With OPTIONAL, this solution may bind optional parts that $\mu$ leaves unmatched, but condition~(ii) and the third stage only constrain mandatory triple patterns and single matches of triple patterns, so that it is kept, and the left join of its subplan still yields $\mu$.
 For nested patterns, an induction on their structure shows both that some subplan returns $\mu$ and that every subplan returns only solutions of the query, so that no left join keeps a solution unextended when the federation extends it.

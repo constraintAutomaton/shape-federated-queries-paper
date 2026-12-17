@@ -14,8 +14,8 @@ We write $\mathit{sel}(t)$ for the entities that $t$ can select over any \ac{KG}
 Let $t$ be a target.
 A triple constraint for $t$ is a triple $(p, C_O, r)$ constraining, in a \ac{KG} $G$, the triples $(x, p, o) \in G$ whose subject $x$ is in $t(G)$, where $p$ is a predicate,
 $C_O$ is a set of options for the object of $p$, each being either
-(i) a constraint on the value of the object, such as a single allowed value, or
-(ii) a reference $@s'$ to a shape $s'$, requiring the object of $p$ to conform to $s'$,
+(a) a constraint on the value of the object, such as a single allowed value, or
+(b) a reference $@s'$ to a shape $s'$, requiring the object of $p$ to conform to $s'$,
 and $r \in \{\mathit{true}, \mathit{false}\}$ states whether $p$ is required.
 \end{definition}
 
@@ -45,10 +45,9 @@ A triple $(x, p, o)$ is \emph{described} by $s_i = (t_i, C_{E,i}, \mathit{TC}_i)
   \forall e \in E_{SI},\ \forall (x, p, o) \in \mathit{KG}(e),\ \exists s_i \in \mathrm{dom}(SI) :
   e \in \mathit{IRI}_i \land (x, p, o) \text{ is described by } s_i.
 \end{equation}
-\Cref{def:shape} thus defines closed shapes, which list every predicate of their entities,\footnote{It accepts every triple accepted by a constraint with the same predicate, which over-approximates \ac{ShEx}, where the triples of a predicate are partitioned among its constraints.} and we only consider those, as open shapes accept any predicate and satisfy \cref{eq:coverage} trivially while describing little about the data.
-Published shapes rarely declare closure today, by our count 3 of the 452 Wikidata EntitySchemas and 0.3\% of the node shapes of a corpus of \ac{SHACL} projects~\cite{lieber2020statistics}, and we encourage providers to close them, as a closed shape also rejects unexpected predicates when validating the data,
-while an open shape can be closed soundly with an optional triple constraint admitting any \ac{IRI} or literal for every other predicate of its endpoints, whose objects are not blank nodes.
-We assume that the data conforms to the shapes, every entity selected by $t_i$ over $G_i$ conforming to $s_i$, as when a data provider validates its data against its shape index, and that an object conforming to $s_k$ by a reference is selected by $t_k$ over $G_k$.
+\Cref{def:shape} thus defines closed shapes, which list every predicate of their entities,\footnote{It accepts every triple accepted by a constraint with the same predicate, which over-approximates \ac{ShEx}, where the triples of a predicate are partitioned among its constraints.} and we only consider those, as open shapes accept any predicate and satisfy \cref{eq:coverage} while describing little about the data.
+An open shape can be closed soundly with an optional triple constraint admitting any \ac{IRI} or literal for every other predicate of its endpoints whose objects are not blank nodes.
+We assume that the data conforms to the shapes, every entity selected by $t_i$ over $G_i$ conforming to $s_i$, as when a data provider validates its data against its shape index, and that an object conforming to $s_k$ by a reference is selected by $t_k$ over $G_k$, and that an option admitting blank nodes is a single reference to a shape, the only one selecting the blank node in its endpoint.
 
 \begin{figure}[t]
   \centering
@@ -81,8 +80,7 @@ We assume that the data conforms to the shapes, every entity selected by $t_i$ o
     \lstinputlisting{code/example_summary_club.ttl}
   \end{minipage}
 
-  \caption{Shapes of the running example and their coarse \acp{LCG}.
-  The \acp{LCG} are shown after the ASK queries, which keep only the users among the regions reached by \texttt{foaf:knows}.
+  \caption{Shapes of the running example and their coarse \acp{LCG}, shown with the ASK reach defined in \cref{sec:sass}, which keeps, among the regions that the \acp{IRI} of the objects of \texttt{foaf:knows} can reach, only that of the users.
   Prefixes are omitted.}
   \label{fig:running-example}
 \end{figure}
@@ -91,5 +89,5 @@ For example, \texttt{ex:UserShape} in \cref{fig:running-example} describes users
 As the shape is closed, a user conforming to it follows exactly one of these alternatives.
 A shape index thus describes not only which predicates occur in an endpoint but which combinations of them a single entity can have, as no user of the endpoints of \texttt{ex:UserShape} has both a \texttt{foaf:name} and a \texttt{foaf:givenName}.
 
-Triple constraints also describe the objects, by their value, kind~(i), as users have the type \texttt{ex:User}, a literal as name, \acp{IRI} as acquaintances, and an optional age of at most 150,
-or by a reference, kind~(ii), as the objects of \texttt{ex:hobby} must conform to \texttt{ex:HobbyShape}.
+Triple constraints also describe the objects, by their value, kind~(a), as users have the type \texttt{ex:User}, a literal as name, \acp{IRI} as acquaintances, and an optional age of at most 150,
+or by a reference, kind~(b), as the objects of \texttt{ex:hobby} must conform to \texttt{ex:HobbyShape}.

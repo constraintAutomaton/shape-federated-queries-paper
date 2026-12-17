@@ -3,12 +3,12 @@
 \paragraph{Engines.}
 We implement \ac{SCOPE} in Comunica, next to FedUP, so that the engines differ only by their source selection, and Comunica without summary evaluates every triple pattern against every endpoint.
 We compare with FedUP rather than with other source selections, as its evaluation found it faster overall than FedX, HiBISCuS, CostFed, and SemaGrow on LargeRDFBench and FedShop~\cite{aimonierdavat:hal-04538238}.
-FedUP and \ac{SCOPE} first send the ASK queries of FedUP for the triple patterns with a constant subject or object, then select sources over the summary of FedUP and over the \acp{LCG} respectively.
+FedUP and \ac{SCOPE} first send the ASK queries of FedUP for the triple patterns with a constant subject or object, then select sources over the summary of FedUP and over the \acp{LCG} linked by the ASK reach respectively.
 Both produce a union of joins, each sending every triple pattern to one source, which we call an \emph{assignment}, and a triple pattern with a source to which some assignment sends it forms a \emph{(pattern, source) pair}.
-To isolate the parts of \ac{SCOPE}, we also run it after its first stage only, SCOPE-1, after its first two stages, SCOPE-12, without the ASK reach, and with the plan of FedX~\cite{schwarte2011fedx}, which sends every triple pattern to all its selected sources at once, against FedUP with the same plan.
+To isolate the parts of \ac{SCOPE}, we also run it after its first stage only, SCOPE-1, after its first two stages, SCOPE-12, as well as without the ASK reach, and with the plan of FedX~\cite{schwarte2011fedx}, which sends every triple pattern to all its selected sources at once, against FedUP with the same plan.
 
 \paragraph{Shapes.}
-As the benchmarks publish no shapes, we generate descriptive closed shapes from each endpoint, standing for those a provider would publish, with sheXer~\cite{fernandez2022shexer}, with one target per authority of the subjects, without sampling or frequency threshold, so that every triple is described.
+As the benchmarks publish no shapes, we generate descriptive closed shapes from each endpoint, standing for those a provider would publish, with sheXer~\cite{fernandez2022shexer}, with one target per authority of the subjects, not per class, without sampling or frequency threshold, so that every triple is described.
 Each shape constrains the \acp{IRI} of its entities by their longest common stem, its $C_E$, and every source is validated against its shapes, as assumed in \cref{sec:summaries}.
 On LargeRDFBench, we also run three other configurations of the generator, which we call \emph{profiles}, without the stems, with references to several shapes per triple constraint, and with both.
 On specialized FedShop, the \emph{path} profile has one target per authority and first path segment, as publishers often organize their \acp{IRI} by path, so that the stem of a shape can name the group of a shop.
@@ -19,16 +19,24 @@ The endpoints, up to 200 per benchmark, are distributed over 13 machines of a pu
 and a fourteenth machine, with a 4-core Intel Xeon E3-1220 v3 and 16\,GB of memory, runs the engines, so that every request crosses the network of the testbed.
 Each query is run by every engine in its own process, once to load the summary and then 10 times on LargeRDFBench and 5 times on FedShop, the endpoints being restarted before each engine and query.
 A run times out after 1,200\,s on LargeRDFBench and after 120\,s on FedShop, and the memory of the engine is limited to 8\,GB and 12\,GB respectively.
-The controlled federation and the path profile run on a single machine, their endpoints in local QLever servers, the first with 10 repetitions and the second once per query, Comunica included, with the timeout and restarts of FedShop, and FedUP also runs there with a summary by path, as fine as the path profile.
+The controlled federation and the path profile run on a single machine, with their endpoints in local QLever servers and the timeout and restarts of FedShop.
+Every engine, Comunica included, runs each query of the controlled federation 10 times and each query of the path profile once.
+On the path profile, FedUP also runs with its summary refined to the same paths as the shapes, which we build for this comparison.
 
 \paragraph{Metrics.}
-A query is \emph{correct} when its answers equal the reference answers, which are the official results on LargeRDFBench and the answers over the union of the sources on FedShop and the controlled federation, and, for the queries of LargeRDFBench with a LIMIT and no official results, when it has as many answers as Comunica, whose own answers to them are then unchecked.
+A query is \emph{correct} when it returns the right answers.
+On LargeRDFBench, these are its official results, and on FedShop and the controlled federation, the answers of the query over one store holding the union of the sources, of which a query with a LIMIT must return a subset of the right size.
+The queries of LargeRDFBench with a LIMIT and no official results only need as many answers as Comunica, whose own answers to them are then unchecked.
 We measure the execution time until the last answer, source selection included, the time of the source selection alone, and their difference, the time without selection.
 A query also times out when an endpoint reaches its own timeout on a subquery, and a query interrupted by an endpoint that could not be reached or answered with a server error is a \emph{testbed failure}, which we report apart, as it comes from the testbed rather than from the engine.
 We compare selections by their (pattern, source) pairs and assignments rather than by requests, whose number varies between runs of the same plan, as Comunica adapts its joins to the order in which answers arrive.
 
 \paragraph{Statistics.}
 A query contributes the mean of its runs, and two engines are compared on the queries both answer correctly, by the ratio of their times on each query.
-As the ratios are far from normally distributed, we test them with the Wilcoxon signed-rank test~\cite{wilcoxon1945individual} on their logarithms, averaged per template on FedShop, whose instances are not independent, and report their geometric mean with a 95\% bootstrap confidence interval, which resamples the queries, or whole templates on FedShop.
+As the ratios are far from normally distributed, we test them with the Wilcoxon signed-rank test~\cite{wilcoxon1945individual} on their logarithms.
+We report their geometric mean and, to show how much it depends on the queries chosen without assuming a distribution of the ratios, its 95\% percentile bootstrap confidence interval over 10,000 resamples of the queries.
+On FedShop, where the ten instances of a template are not independent, the test and the resampling both use whole templates.
 The numbers of correct answers of two engines are compared with an exact McNemar test on the queries only one of them answers correctly.
-The 20 tests, the 12 of \cref{tab:significance}, 4 McNemar tests, 2 ablations, and 2 on the path profile, are corrected together with Holm's method~\cite{holm1979simple} at 5\%, whereas the confidence intervals are not adjusted, and on the controlled federation, SCOPE and FedUP are compared per query on their 10 runs with the Mann-Whitney U test, Holm-corrected over the 7 queries.
+We run 20 tests, the 12 of \cref{tab:significance}, the 4 McNemar tests, the 2 ablations, and the 2 comparisons on the path profile.
+As some of 20 tests at 5\% would pass by chance alone, we correct their p-values together with Holm's method~\cite{holm1979simple}, which keeps the probability of any false positive at 5\%, whereas the confidence intervals are not adjusted.
+On the controlled federation, SCOPE and FedUP are compared on each query over their 10 runs with the Mann-Whitney U test, Holm-corrected over the 7 queries.

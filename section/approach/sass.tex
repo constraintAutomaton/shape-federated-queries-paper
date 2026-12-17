@@ -1,7 +1,8 @@
 \subsection{Shape-Constrained Pruning of Endpoints}\label{sec:sass}
 
 \Cref{fig:running-example} presents the shapes of a running example and their \acp{LCG}, for a federation of two endpoints, $e_1$ storing the users and $e_2$ the hobbies and clubs.
-Each shape is translated into one \ac{LCG}, a small \ac{KG} paired with constraints, per \emph{region} of its entities, whose subject is a fresh \ac{IRI} standing for it, the \acp{IRI} it can select, and whose triples are those of its triple constraints.
+Each shape is translated into one \ac{LCG}, a small \ac{KG} paired with constraints, per \emph{region} of its entities, a set of \acp{IRI} that exactly the same shapes select, defined formally in \cref{def:regions} below.
+Its subject is a fresh \ac{IRI} standing for the region, the \acp{IRI} it can select, and its triples are those of its triple constraints.
 A reference to another shape becomes the regions of that shape, the subjects of its \acp{LCG}, so that the \acp{LCG} are connected like the data they describe.
 An allowed value is kept as it is, and any other constraint becomes a fresh \ac{IRI}, such as \texttt{ex:l1}, standing for the terms satisfying it.
 A shape with several alternatives becomes a single \ac{LCG} holding the triples of all its alternatives in the \emph{coarse} \acp{LCG}, and one \ac{LCG} per alternative in the \emph{refined} \acp{LCG}.
@@ -19,13 +20,14 @@ The non-empty regions partition the \acp{IRI} that are entities of some shape of
 A shape $s$ has the regions $\mathit{reg}(s) = \{ r_R \mid s \in R \text{ and } \rho_R \neq \emptyset \}$.
 \end{definition}
 
-The emptiness of a region is decidable when each $\mathit{ent}(s)$ is a regular language,
+The emptiness of a region is decidable when each $\mathit{ent}(s)$ can be described by a regular expression,
 and with targets and constraints $C_E$ by authorities and \ac{IRI} stems, fixed prefixes, as in our implementation, the shapes of an \ac{IRI} are determined by the longest stem that prefixes it, so there are at most as many non-empty regions as distinct stems, and not $2^{|\mathrm{dom}(SI)|}$.
 
 \begin{definition}[\aclp{LCG} of a shape index]\label{def:summary}
 Let $SI$ be a shape index.
 A shape $s_k = (t_k, C_{E,k}, \mathit{TC}_k)$ of $SI$, identified by the \ac{IRI} $n_k$, has the \emph{subjects}
 $\mathit{subj}(s_k) = \mathit{reg}(s_k) \cup \{ n_k \mid t_k \text{ can select a blank node} \}$, which stand for its entities in the \acp{LCG}.
+For an option $c$, $N(c) = \{ r_R \mid c \text{ admits an \ac{IRI} of } \rho_R \}$ is the set of regions that $c$ \emph{can reach}, kept separately for each triple constraint in which $c$ occurs.\footnote{Blank nodes, scoped by their endpoint, are in no region and are represented by the \ac{IRI} of their shape, hence the assumption on them in \cref{sec:summaries}.}
 Each triple constraint $\tau = (p, C_O, r)$ of a shape of $SI$ has the set of objects $\mathit{obj}(\tau) = \bigcup_{c \in C_O} \mathit{obj}(c)$, where
 $$
   \mathit{obj}(c) =
@@ -35,9 +37,9 @@ $$
     \{ \iota_{C_O} \} \cup N(c) & \text{otherwise},
   \end{cases}
 $$
-where $\iota_{C_O}$ is a fresh \ac{IRI}, called the \emph{identifier} of $C_O$ and shared by every triple constraint with the same constraint $C_O$, that stands in the \ac{KG} for the terms satisfying $C_O$, while $C_O$ itself is kept outside the \ac{KG}, in the constraints of the \ac{LCG},
-and $N(c) = \{ r_R \mid c \text{ admits an \ac{IRI} of } \rho_R \}$ is the set of regions that $c$ \emph{can reach}, kept separately for each triple constraint in which $c$ occurs, as is thus $\mathit{obj}(c)$.\footnote{Blank nodes, scoped by their endpoint, are in no region and are represented by the \ac{IRI} of their shape, so we assume that an option admitting blank nodes is a single reference to a shape, the only one selecting the blank node in its endpoint.}
-For a term $u$ and a shape $s = (t, C_E, \mathit{TC})$, the \ac{LCG} $\pi(u, s) = (S, C)$ consists of the \ac{KG}
+where $\iota_{C_O}$, the \emph{identifier} of $C_O$, is a fresh \ac{IRI} shared by every triple constraint with the constraint $C_O$, standing in the \ac{KG} for the terms satisfying $C_O$.
+The constraint $C_O$ itself is kept outside the \ac{KG}, in the constraints of the \ac{LCG}.
+For a term $u$, the subject of the \ac{LCG}, and a shape $s = (t, C_E, \mathit{TC})$, the \ac{LCG} $\pi(u, s) = (S, C)$ consists of the \ac{KG}
 $S = \{ (u, p, o) \mid A \in \mathit{TC},\ \tau = (p, C_O, r) \in A,\ o \in \mathit{obj}(\tau) \}$
 and the constraints $C = \{ u \mapsto s \} \cup \{ \iota_{C_O} \mapsto C_O \mid A \in \mathit{TC},\ \tau = (p, C_O, r) \in A,\ \iota_{C_O} \in \mathit{obj}(\tau) \}$.
 A shape $s_i = (t_i, C_{E,i}, \mathit{TC}_i)$ is converted into $\sigma(s_i) = \{ \pi(u, s_i) \mid u \in \mathit{subj}(s_i) \}$ in the \emph{coarse} \acsp{LCG},
@@ -101,11 +103,11 @@ For instance, \texttt{?x foaf:age ?a FILTER(?a > 200)} binds \texttt{?a} to \tex
 For OPTIONAL, the \acp{LCG} bind an optional part whenever they allow it, while in the data it can be unmatched for some entities, so condition~(ii) and the third stage only constrain mandatory triple patterns, as detailed in \cref{sec:appendix-optional}.
 
 \begin{proposition}[Soundness]\label{prop:soundness}
-Under the assumptions of \cref{sec:summaries} and of the footnote of \cref{def:summary}, with a third stage that removes a solution only when it proves that no terms satisfy it, and an ASK reach computed on the current data of endpoints that answer ASK queries exactly, for every solution $\mu$ over the federation of a graph pattern $Q$ built from basic graph patterns with FILTER, UNION, and OPTIONAL, whose predicate variables occur only as predicates,
+Under the assumptions of \cref{sec:summaries}, with a third stage that removes a solution only when it proves that no terms satisfy it, and an ASK reach computed on the current data of endpoints that answer ASK queries exactly, for every solution $\mu$ over the federation of a graph pattern $Q$ built from basic graph patterns with FILTER, UNION, and OPTIONAL, whose predicate variables occur only as predicates,
 the plan of \ac{SCOPE} contains a subplan $\varphi_\lambda$ that sends each triple pattern $\mathit{tp}$ that $\mu$ matches to an endpoint storing $\mu(\mathit{tp})$.
 \end{proposition}
 
-A proof sketch is given in \cref{sec:appendix-soundness} and the full proof in the supplemental material.
+A proof sketch is given in \cref{sec:appendix-soundness}.
 Every query of our evaluation is in this fragment, under projection, DISTINCT, ORDER BY, and LIMIT, which apply to its solutions.
 
 

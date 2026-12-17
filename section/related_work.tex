@@ -1,11 +1,13 @@
 \section{Related Work}\label{sec:related}
 
 \paragraph{Federated querying.}
-Unlike link traversal~\cite{hartig2012foundations}, which discovers sources at runtime, federated querying queries a fixed set of SPARQL endpoints~\cite{w3SPARQLFederated,BuilAranda2013}, whose central problem is \emph{source selection}, determining which endpoints can contribute to a query without contacting all of them.
+Federated querying evaluates a query over a fixed set of SPARQL endpoints~\cite{w3SPARQLFederated,BuilAranda2013}, whose central problem is \emph{source selection}, determining which endpoints can contribute to a query without contacting all of them.
 Source selection either relies on summaries of the endpoints built beforehand, as SPLENDID~\cite{gorlitz2011splendid} does with VoID descriptions~\cite{w3DescribingLinked},
-or sends queries to the endpoints at runtime, as FedX~\cite{schwarte2011fedx} does with an ASK query per triple pattern and endpoint, and most systems combine both, such as ANAPSID~\cite{acosta2011anapsid}, SemaGrow~\cite{charalambidis2015semagrow}, and CostFed~\cite{saleem2018costfed}, whose index records the common prefixes of the subject and object \acp{IRI} of each predicate, close to the stems of extracted shapes.
+or sends queries to the endpoints at runtime, as FedX~\cite{schwarte2011fedx} does with an ASK query per triple pattern and endpoint.
+Many systems combine both, such as ANAPSID~\cite{acosta2011anapsid}, SemaGrow~\cite{charalambidis2015semagrow}, and CostFed~\cite{saleem2018costfed}.
+The index of CostFed records the common prefixes of the subject and object \acp{IRI} of each predicate, close to the stems of extracted shapes.
 FedUP~\cite{aimonierdavat:hal-04538238}, building on the summaries of HiBISCuS~\cite{saleem2014hibiscus}, evaluates the query over its summaries to find the combinations of endpoints that can produce answers, and scales to hundreds of endpoints.
-FeDivers~\cite{boisteau2026fedivers} assigns sources to graph patterns rather than to triple patterns, which keeps its plans linear in the number of endpoints, from any summary without false negatives, such as that of FedUP, a property on which \cref{prop:soundness} rests for the \acp{LCG}, so shape indexes could serve it too.
+FeDivers~\cite{boisteau2026fedivers} assigns sources to graph patterns rather than triple patterns, which keeps its plans linear in the number of endpoints, and works from any summary without false negatives, so shape indexes could serve it too.
 Odyssey~\cite{montoya2017odyssey} summarizes each member by its characteristic sets, the exact sets of predicates shared by entities,
 and MULDER~\cite{endris2018querying} by \acp{RDFMT}, which gather the properties of the instances of a class with their ranges and their links to other members.
 These summaries are custom constructions, which we compare with RDF data shapes in \cref{sec:expressiveness}.
@@ -13,4 +15,4 @@ These summaries are custom constructions, which we compare with RDF data shapes 
 \paragraph{RDF data shapes.}
 \ac{ShEx}~\cite{Gayo2018,Boneva2017} and \ac{SHACL}~\cite{Gayo2018b} are the two standard languages of RDF data shapes, with similar expressiveness for most practical uses~\cite{Gayo2018c}.
 Shapes are written by providers to prescribe their data~\cite{LabraGayo2023} or generated from existing data~\cite{fernandez2022shexer,fernandez2023extracting},
-and they have been used to optimize centralized SPARQL queries~\cite{Abbas2018,kashif2021,Munoz2018} and link traversal queries, where a shape index lets the engine skip documents whose shapes cannot match a query~\cite{tam2025}, but not yet federated source selection, which must relate the shapes of different endpoints.
+and they have been used to optimize centralized SPARQL queries~\cite{Abbas2018,kashif2021,Munoz2018} and link traversal queries~\cite{hartig2012foundations}, which discover their sources at runtime and where a shape index lets the engine skip documents whose shapes cannot match a query~\cite{tam2025}, but not yet federated source selection, which must relate the shapes of different endpoints.
