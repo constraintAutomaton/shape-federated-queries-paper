@@ -1,7 +1,8 @@
 \section{Introduction}
 
 SPARQL 1.1~\cite{w3SPARQLQuery} lets a query combine several endpoints of \ac{RDF}~\cite{w3ConceptsAbstract} data with the \texttt{SERVICE} clause~\cite{w3SPARQLFederated},
-but the query issuer must then know which endpoint holds which data, which is often impractical~\cite{hanski2025observations}, and \emph{automatic source selection} determines instead which federation members can contribute to a query.
+but the query issuer must then know which endpoint holds which data, which is often impractical~\cite{hanski2025observations}.
+\emph{Automatic source selection} alleviates this by determining which endpoints can contribute to a query written without \texttt{SERVICE} clauses.
 Most approaches rely on a summary of the content of each endpoint~\cite{saleem2014hibiscus,gorlitz2011splendid,montoya2017odyssey,endris2018querying},
 and their performance degrades sharply on federations larger than the dozen members of earlier benchmarks~\cite{dang2023fedshop}.
 FedUP~\cite{aimonierdavat:hal-04538238} and FeDivers~\cite{boisteau2026fedivers} are to our knowledge the only open-source source selections designed for federations of hundreds to thousands of endpoints, and both use the summary of FedUP.\footnote{Lusail~\cite{lusail2017} also targets large federations, but its implementation is not publicly available.}
@@ -23,4 +24,3 @@ Our contributions are the following.
   and on a controlled federation whose hand-written shapes have alternatives and value ranges.
 \end{itemize}
 The evaluation measures how the benefit of shapes depends on how precisely they describe the sources, from shapes as coarse as the summaries of FedUP on the existing benchmarks, through shapes by path on shops split by producer, to hand-written shapes with alternatives and value ranges.
-
