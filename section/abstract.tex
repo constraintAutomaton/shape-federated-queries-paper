@@ -1,12 +1,12 @@
 % Context
 Federated SPARQL querying requires knowing which endpoints hold the data a query needs.
 % Need
-FedUP and FeDivers, the open-source source selections designed for federations of hundreds to thousands of endpoints, rely on custom summaries of the endpoints, which must be computed from their data and serve only these engines.
+FedUP and FeDivers, to our knowledge the only open-source source selections designed for federations of hundreds to thousands of endpoints, rely on custom summaries of the endpoints, which must be computed from their data and serve only these engines.
 % Task
 We study whether RDF data shapes, a standard description of RDF data that providers maintain for validation and documentation, can replace these summaries.
 % Object
 We prove that shapes are strictly more expressive than the summaries of FedUP,
-and present SCOPE (Shape-Constrained Pruning of Endpoints), a sound source selection that exploits which predicates can occur together on an entity and which values its objects can take.
+and present SCOPE (Shape-Constrained Pruning of Endpoints), a sound source selection that exploits the descriptive power of shapes for source selection.
 % Findings
 On LargeRDFBench and FedShop, with up to 200 SPARQL endpoints over 13 machines and shapes that describe the sources by their authorities, as FedUP does, it returns the same answers as FedUP on every query both complete, with less preparation, selects fewer sources on two queries, and its source selection makes queries 1.06 to 2.03 times slower, a difference statistically significant only on FedShop with 20 endpoints.
 On a FedShop whose shops are split by producer, shapes by path let it answer 100 of 120 queries against 110 for FedUP with a summary as fine as these shapes, which selects 0.88 times as many sources.
