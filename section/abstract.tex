@@ -9,7 +9,7 @@ We prove that shapes are strictly more expressive than the summaries of FedUP,
 and present SCOPE (Shape-Constrained Pruning of Endpoints), a sound source selection that exploits this expressiveness.
 % Findings
 On LargeRDFBench and FedShop, with up to 200 SPARQL endpoints over 13 machines and shapes that describe the sources by their authorities, as FedUP does, it returns the same answers as FedUP on every query both complete, with less preparation, selects fewer sources on two queries, and its source selection makes queries 1.06 to 2.03 times slower, a difference statistically significant only on FedShop with 20 endpoints.
-On a FedShop whose shops are split by producer, shapes by path let it answer 100 of 120 queries against 110 for FedUP with a summary as fine as these shapes, which selects 0.88 times as many sources.
+On a FedShop whose shops are split by producer, shapes by path let it answer 100 of 120 queries, against 36 for FedUP, and select 1.8 times fewer sources.
 On a controlled federation whose shapes use alternatives and value ranges, it selects exactly the sources the answers need on every query without OPTIONAL, up to 12 times fewer than FedUP, without any request at query time, and answers up to 3.8 times faster.
 % Conclusion
 Shapes can thus replace custom summaries without losing answers, at a lower cost of adoption, since providers already maintain shapes for other purposes and the federation complements them with ASK queries rather than reading all the data, and more precise shapes select fewer sources, a benefit that federations partitioned by content could reap but that current benchmarks, which partition their sources by publisher, cannot measure.
