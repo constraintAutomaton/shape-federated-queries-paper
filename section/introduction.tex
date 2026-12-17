@@ -5,15 +5,15 @@ but the query issuer must then know which endpoint holds which data, which is of
 \emph{Automatic source selection} alleviates this by determining which endpoints can contribute to a query written without \texttt{SERVICE} clauses.
 Many approaches rely on a summary of the content of each endpoint~\cite{saleem2014hibiscus,gorlitz2011splendid,montoya2017odyssey,endris2018querying},
 and their performance degrades sharply on federations larger than the dozen members of earlier benchmarks~\cite{dang2023fedshop}.
-FedUP~\cite{aimonierdavat:hal-04538238} and FeDivers~\cite{boisteau2026fedivers} are to our knowledge the only open-source source selections designed for federations of hundreds to thousands of endpoints, and both use the summary of FedUP.\footnote{Lusail~\cite{lusail2017} also targets large federations, but its implementation is not publicly available.}
+FedUP~\cite{aimonierdavat:hal-04538238} and FeDivers~\cite{boisteau2026fedivers} are to our knowledge the only open-source source selections designed for federations of hundreds to thousands of endpoints, and both use the summary of FedUP.\footnote{Lusail~\cite{lusail2017} also claims to targets large federations, but its implementation is not publicly available.}
 It evaluates the query over summaries that record the predicates of each endpoint together with the authorities of their subjects and objects, extending those of HiBISCuS~\cite{saleem2014hibiscus}, which we call \emph{HiBISCuS-type summaries}.
 
-Apart from VoID descriptions~\cite{gorlitz2011splendid}, which describe a dataset as a whole, each approach defines its own summary, computed from the data of every endpoint and rebuilt when it changes, which an endpoint operator has little reason to publish for a single engine.
+Apart from VoID descriptions~\cite{gorlitz2011splendid}, which describe a dataset as a whole, each approach defines its own summary, computed from the data of every endpoint and rebuilt when it changes, which an endpoint operator has little reason to publish only for the performance of federated queries.
 RDF data shapes, expressed in \ac{ShEx} or \ac{SHACL}~\cite{Gayo2018c}, are in contrast a standard description of the structure of \ac{RDF} data, which data providers already write and publish
 for validation and data quality~\cite{cortes2025shacl}, endpoint metadata~\cite{makelburg2025shacl}, and continuous integration~\cite{publio2022ontolo,publio2018shark},
 whether prescriptive, written by the provider and enforced on the data it publishes~\cite{LabraGayo2023}, or descriptive, generated from the data~\cite{fernandez2022shexer}.
 A shape states which predicates the entities of an endpoint have, how their \acp{IRI} are formed, and which values their objects take, so shapes can state what HiBISCuS-type summaries record, and more.
-If source selection could rely on shapes, a federation could reuse descriptions that its members already maintain for other purposes, instead of building a summary for a single engine.
+If source selection could rely on shapes, a federation could reuse descriptions that its members already maintain for other purposes, instead of building a summary for a single engine or for the purpose of federated querying performances.
 
 In this paper, we propose \emph{Shape-Guided Federation}, which replaces the custom summaries of FedUP with the RDF data shapes of the federation members, mapped to their endpoints by a shape index~\cite{tam2025}.
 Our contributions are the following.
